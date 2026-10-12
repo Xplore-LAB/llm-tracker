@@ -60,7 +60,7 @@
     <label>关键词<input id="journal-query" type="search" placeholder="名称、领域或研究方向"></label>
     <label>领域<select id="journal-field"><option value="">全部领域</option></select></label>
     <label>研究方向<select id="journal-topic"><option value="">全部方向</option><option value="agent">Agent</option><option value="llm">LLM</option><option value="industrial">工业控制</option></select></label>
-    <label>CCF 等级<select id="journal-ccf"><option value="">全部等级</option><option>A</option><option>B</option><option value="unknown">未核定</option></select></label>
+    <label>CCF 等级<select id="journal-ccf"><option value="">全部等级</option><option>A</option><option>B</option><option>C</option><option value="unknown">未核定</option></select></label>
     <label>IF 年份<select id="journal-year"><option value="">全部年份</option></select></label>
     <label>最低 IF<input id="journal-min" type="number" min="0" step="0.1" placeholder="不限"></label>
     <label>最高 IF<input id="journal-max" type="number" min="0" step="0.1" placeholder="不限"></label>
@@ -119,7 +119,11 @@
         if (b.dataset.if === '') return -1;
         return (Number(a.dataset.if) - Number(b.dataset.if)) * (sort === 'if-desc' ? -1 : 1);
       }
-      if (sort === 'ccf') return a.dataset.ccf.localeCompare(b.dataset.ccf);
+      if (sort === 'ccf') {
+        // 未核定条目排在所有正式等级之后，不与字母序混排。
+        const rank = v => v === 'unknown' ? 9 : ({ A: 0, B: 1, C: 2 }[v] ?? 3);
+        return rank(a.dataset.ccf) - rank(b.dataset.ccf) || a.dataset.name.localeCompare(b.dataset.name, 'en');
+      }
       if (sort === 'name') return a.dataset.name.localeCompare(b.dataset.name, 'en');
       return cards.indexOf(a) - cards.indexOf(b);
     });

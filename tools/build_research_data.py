@@ -27,8 +27,16 @@ def build():
         impact = (f'<a href="{esc(metric["source"])}" target="_blank" rel="noopener noreferrer">JIF {metric["value"]} · {metric["year"]} ↗</a>' if metric else 'JIF 待核验')
         value = str(metric['value']) if metric else ''
         year = str(metric['year']) if metric else ''
+        # casTier comes from secondary selection-article sources and stays marked as unverified.
+        cas = journal.get('casTier')
+        if cas:
+            unverified = ' · 二手来源待核验' if cas.get('provenance') != 'verified' else ''
+            cas_line = ('<p class="journal-cas">中科院分区 ' + esc(cas['tier']) + unverified +
+                        ' · <a href="' + esc(cas['source']) + '" target="_blank" rel="noopener noreferrer">原始来源 ↗</a></p>')
+        else:
+            cas_line = ''
         cards.append(f'''<article class="journal-card" data-name="{esc(journal['name'])}" data-field="{esc(journal['field'])}" data-ccf="{esc(journal['ccf'] or 'unknown')}" data-if="{value}" data-year="{year}" data-topics="{esc(" ".join(journal.get("priorityTopics", [])))}"><div class="journal-grade">{esc(grade)} · {esc(journal['field'])}</div>
-<h3>{esc(journal['name'])}</h3><p class="journal-impact">{impact}</p><p class="journal-full">{esc(journal['full'])}</p>
+<h3>{esc(journal['name'])}</h3><p class="journal-impact">{impact}</p>{cas_line}<p class="journal-full">{esc(journal['full'])}</p>
 <p>{esc(journal['note'])}</p><p class="journal-fit">匹配建议：{esc(journal.get('submissionFit', ''))}</p><p class="journal-mode">{esc(mode)}</p>
 <p><a href="{esc(journal['guide'])}" target="_blank" rel="noopener noreferrer">官方投稿指南 / 官网 ↗</a> {source}</p>
 <small>{esc(checked)}</small></article>''')

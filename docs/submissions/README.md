@@ -21,3 +21,7 @@ SIGIR 官方日期标为 PROPOSED，只进入观望区。NAACL / COLING 共享 A
 新核验的可投节点包括 MLSys 2027（2026-10-30 20:00 UTC）、RSS 2027 第一阶段扩展摘要（2026-12-04 AoE，最多 6 页）、FAccT 2027（2026-10-27 摘要 / 11-03 论文 AoE）。RSS 第二阶段 2027-04-16 使用 `revision` 类型，只供第一阶段受邀作者提交；AAMAS、AISTATS、SaTML 已核验的本轮历史截止日期用于“已截稿”状态，不误示为当前可投。其他未核验日期保留在观望区 / 目录，不进行月份外推。
 
 `frontierDomains` 提供研究问题框架及会议 / 期刊映射，`frontierSources` 提供六个官方研究与行业入口，`coverageAudit` 声明范围及日期口径。目录筛选独立于投稿时间轴，支持研究分支、关键词与初次论文截止状态。列表覆盖包含已截稿的社区；正式论文 `sub` 之外的提案、修订、终稿、承诺不用于判定“截止未到”。官方研究入口不自动同步文章，不意味着机构自报结果已独立复现。
+
+2026-10-12 从选刊推荐软文导入 9 本期刊：KBS、EAAI、Applied Soft Computing、Machine Learning (Springer)、Applied Intelligence、Complex & Intelligent Systems、The Visual Computer、BDMA、CAAI TRIT。CCF 分级逐条按 CCF 官网人工智能目录核对：KBS / EAAI / Applied Intelligence 为 C 类，Machine Learning 为 B 类，Applied Soft Computing / Complex & Intelligent Systems / The Visual Computer / BDMA / CAAI TRIT 未收录，按“未核定”展示。CCF 等级筛选补入 C 类选项，排序改为 A→B→C→未核定，未核定条目不再与字母序混排。
+
+导入条目的影响因子、录用率、审稿周期数据全部未采信，`impactFactor` 保持 `null`。软文中的两处出版方信息经核验有误并已更正：CAAI TRIT 为 Wiley / IET 出版（非 Emerald），BDMA 由清华大学出版社与 IEEE 合作、在 IEEE Xplore 收录（非 Taylor & Francis）。中科院分区另存 `casTier`，`provenance` 为 `secondary-unverified`，页面上以警示色标注“二手来源待核验”，不写入 `ccf` 字段，也不与 CCF 分级混用；`provenance` 记录条目来源与原始链接。逐条核验后应改写 `provenance` 并补 `checkedAt`。
