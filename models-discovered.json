@@ -1,124 +1,53 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-04",
  "strategy": "A (high-confidence auto-merge, cap 10/run)",
  "auto_merged_today": [
-  "GLM-5.4",
-  "Molmoweb2_4B",
-  "Molmoweb2_9B",
-  "Molmoweb2_9B_stage2",
-  "Molmoweb2_9B_stage1",
-  "Molmoweb2_4B_stage2",
-  "Molmoweb2_4B_stage1",
-  "Molmoweb2_27B_stage2",
-  "Molmoweb2_27B_stage1",
-  "Molmoweb2_27B"
+  "MiniMax-M4",
+  "Qwen4",
+  "Molmo3",
+  "Medgemma-2"
  ],
  "candidates": [
   {
-   "model": "GLM-5.4",
-   "company": "Zhipu",
-   "date": "2026-12-02",
+   "model": "MiniMax-M4",
+   "company": "MiniMax",
+   "date": "2026-12-03",
    "url": "",
    "source": "openrouter",
    "confidence": "high",
    "status": "auto_merged"
   },
   {
-   "model": "Molmoweb2_4B",
-   "company": "AllenAI",
-   "date": "2026-11-30",
-   "url": "https://huggingface.co/allenai/molmoweb2_4B",
+   "model": "Qwen4",
+   "company": "Qwen",
+   "date": "2026-12-03",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
    "source": "huggingface",
-   "repo": "allenai/molmoweb2_4B",
-   "downloads": 2,
+   "repo": "Qwen/Qwen4-35B-A3B",
+   "downloads": 12,
    "confidence": "high",
    "status": "auto_merged"
   },
   {
-   "model": "Molmoweb2_9B",
+   "model": "Molmo3",
    "company": "AllenAI",
-   "date": "2026-11-30",
-   "url": "https://huggingface.co/allenai/molmoweb2_9B",
+   "date": "2026-12-02",
+   "url": "https://huggingface.co/allenai/Molmo3-8B",
    "source": "huggingface",
-   "repo": "allenai/molmoweb2_9B",
-   "downloads": 0,
+   "repo": "allenai/Molmo3-8B",
+   "downloads": 4,
    "confidence": "high",
    "status": "auto_merged"
   },
   {
-   "model": "Molmoweb2_9B_stage2",
-   "company": "AllenAI",
-   "date": "2026-11-30",
-   "url": "https://huggingface.co/allenai/molmoweb2_9B_stage2",
+   "model": "Medgemma-2",
+   "company": "Google",
+   "date": "2026-12-01",
+   "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
    "source": "huggingface",
-   "repo": "allenai/molmoweb2_9B_stage2",
-   "downloads": 0,
-   "confidence": "high",
-   "status": "auto_merged"
-  },
-  {
-   "model": "Molmoweb2_9B_stage1",
-   "company": "AllenAI",
-   "date": "2026-11-30",
-   "url": "https://huggingface.co/allenai/molmoweb2_9B_stage1",
-   "source": "huggingface",
-   "repo": "allenai/molmoweb2_9B_stage1",
-   "downloads": 0,
-   "confidence": "high",
-   "status": "auto_merged"
-  },
-  {
-   "model": "Molmoweb2_4B_stage2",
-   "company": "AllenAI",
-   "date": "2026-11-26",
-   "url": "https://huggingface.co/allenai/molmoweb2_4B_stage2",
-   "source": "huggingface",
-   "repo": "allenai/molmoweb2_4B_stage2",
-   "downloads": 0,
-   "confidence": "high",
-   "status": "auto_merged"
-  },
-  {
-   "model": "Molmoweb2_4B_stage1",
-   "company": "AllenAI",
-   "date": "2026-11-26",
-   "url": "https://huggingface.co/allenai/molmoweb2_4B_stage1",
-   "source": "huggingface",
-   "repo": "allenai/molmoweb2_4B_stage1",
-   "downloads": 0,
-   "confidence": "high",
-   "status": "auto_merged"
-  },
-  {
-   "model": "Molmoweb2_27B_stage2",
-   "company": "AllenAI",
-   "date": "2026-11-26",
-   "url": "https://huggingface.co/allenai/molmoweb2_27B_stage2",
-   "source": "huggingface",
-   "repo": "allenai/molmoweb2_27B_stage2",
-   "downloads": 0,
-   "confidence": "high",
-   "status": "auto_merged"
-  },
-  {
-   "model": "Molmoweb2_27B_stage1",
-   "company": "AllenAI",
-   "date": "2026-11-26",
-   "url": "https://huggingface.co/allenai/molmoweb2_27B_stage1",
-   "source": "huggingface",
-   "repo": "allenai/molmoweb2_27B_stage1",
-   "downloads": 0,
-   "confidence": "high",
-   "status": "auto_merged"
-  },
-  {
-   "model": "Molmoweb2_27B",
-   "company": "AllenAI",
-   "date": "2026-11-26",
-   "url": "https://huggingface.co/allenai/molmoweb2_27B",
-   "source": "huggingface",
-   "repo": "allenai/molmoweb2_27B",
-   "downloads": 0,
+   "repo": "google/medgemma-2-26B-A4B-it",
+   "downloads": 1,
+   "arxiv": "2604.05081",
    "confidence": "high",
    "status": "auto_merged"
   },
@@ -367,7 +296,7 @@
    "url": "https://huggingface.co/openai/circuit-sparsity",
    "source": "huggingface",
    "repo": "openai/circuit-sparsity",
-   "downloads": 1745,
+   "downloads": 1769,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -378,7 +307,7 @@
    "url": "https://huggingface.co/google/cellgemma-e4b",
    "source": "huggingface",
    "repo": "google/cellgemma-e4b",
-   "downloads": 1544,
+   "downloads": 6108,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -389,7 +318,7 @@
    "url": "https://huggingface.co/google/diffusiongemma-26B-A4B-it",
    "source": "huggingface",
    "repo": "google/diffusiongemma-26B-A4B-it",
-   "downloads": 359533,
+   "downloads": 337443,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -400,7 +329,7 @@
    "url": "https://huggingface.co/google/translategemma-27b-it",
    "source": "huggingface",
    "repo": "google/translategemma-27b-it",
-   "downloads": 4708,
+   "downloads": 4724,
    "arxiv": "2601.09012",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -412,7 +341,7 @@
    "url": "https://huggingface.co/google/functiongemma-270m-it",
    "source": "huggingface",
    "repo": "google/functiongemma-270m-it",
-   "downloads": 16568,
+   "downloads": 15913,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -423,7 +352,7 @@
    "url": "https://huggingface.co/google/vaultgemma-1b",
    "source": "huggingface",
    "repo": "google/vaultgemma-1b",
-   "downloads": 2077,
+   "downloads": 2059,
    "arxiv": "1607.00133",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -435,7 +364,7 @@
    "url": "https://huggingface.co/meta-llama/CodeLlama-34b-Instruct-hf",
    "source": "huggingface",
    "repo": "meta-llama/CodeLlama-34b-Instruct-hf",
-   "downloads": 303,
+   "downloads": 302,
    "arxiv": "2308.12950",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -447,7 +376,7 @@
    "url": "https://huggingface.co/meta-llama/LlamaGuard-7b",
    "source": "huggingface",
    "repo": "meta-llama/LlamaGuard-7b",
-   "downloads": 1529,
+   "downloads": 1634,
    "arxiv": "2307.09288",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -459,7 +388,7 @@
    "url": "https://huggingface.co/deepseek-ai/Janus-Pro-1B",
    "source": "huggingface",
    "repo": "deepseek-ai/Janus-Pro-1B",
-   "downloads": 3011,
+   "downloads": 2993,
    "arxiv": "2501.17811",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -471,7 +400,7 @@
    "url": "https://huggingface.co/deepseek-ai/JanusFlow-1.3B",
    "source": "huggingface",
    "repo": "deepseek-ai/JanusFlow-1.3B",
-   "downloads": 700,
+   "downloads": 708,
    "arxiv": "2411.07975",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -483,7 +412,7 @@
    "url": "https://huggingface.co/deepseek-ai/Janus-1.3B",
    "source": "huggingface",
    "repo": "deepseek-ai/Janus-1.3B",
-   "downloads": 1439,
+   "downloads": 1433,
    "arxiv": "2410.13848",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -495,7 +424,7 @@
    "url": "https://huggingface.co/deepseek-ai/ESFT-token-summary-lite",
    "source": "huggingface",
    "repo": "deepseek-ai/ESFT-token-summary-lite",
-   "downloads": 858,
+   "downloads": 843,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -506,7 +435,7 @@
    "url": "https://huggingface.co/deepseek-ai/ESFT-gate-summary-lite",
    "source": "huggingface",
    "repo": "deepseek-ai/ESFT-gate-summary-lite",
-   "downloads": 736,
+   "downloads": 723,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -517,7 +446,7 @@
    "url": "https://huggingface.co/deepseek-ai/ESFT-token-translation-lite",
    "source": "huggingface",
    "repo": "deepseek-ai/ESFT-token-translation-lite",
-   "downloads": 842,
+   "downloads": 833,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -528,7 +457,7 @@
    "url": "https://huggingface.co/deepseek-ai/ESFT-gate-translation-lite",
    "source": "huggingface",
    "repo": "deepseek-ai/ESFT-gate-translation-lite",
-   "downloads": 743,
+   "downloads": 733,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -539,7 +468,7 @@
    "url": "https://huggingface.co/deepseek-ai/ESFT-token-math-lite",
    "source": "huggingface",
    "repo": "deepseek-ai/ESFT-token-math-lite",
-   "downloads": 809,
+   "downloads": 800,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -550,7 +479,7 @@
    "url": "https://huggingface.co/deepseek-ai/ESFT-gate-math-lite",
    "source": "huggingface",
    "repo": "deepseek-ai/ESFT-gate-math-lite",
-   "downloads": 784,
+   "downloads": 769,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -561,7 +490,7 @@
    "url": "https://huggingface.co/deepseek-ai/ESFT-token-law-lite",
    "source": "huggingface",
    "repo": "deepseek-ai/ESFT-token-law-lite",
-   "downloads": 831,
+   "downloads": 820,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -572,7 +501,7 @@
    "url": "https://huggingface.co/deepseek-ai/ESFT-gate-law-lite",
    "source": "huggingface",
    "repo": "deepseek-ai/ESFT-gate-law-lite",
-   "downloads": 708,
+   "downloads": 699,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -583,7 +512,7 @@
    "url": "https://huggingface.co/deepseek-ai/ESFT-token-code-lite",
    "source": "huggingface",
    "repo": "deepseek-ai/ESFT-token-code-lite",
-   "downloads": 855,
+   "downloads": 845,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -594,7 +523,7 @@
    "url": "https://huggingface.co/deepseek-ai/ESFT-gate-code-lite",
    "source": "huggingface",
    "repo": "deepseek-ai/ESFT-gate-code-lite",
-   "downloads": 763,
+   "downloads": 752,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -605,7 +534,7 @@
    "url": "https://huggingface.co/deepseek-ai/ESFT-token-intent-lite",
    "source": "huggingface",
    "repo": "deepseek-ai/ESFT-token-intent-lite",
-   "downloads": 789,
+   "downloads": 779,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -616,7 +545,7 @@
    "url": "https://huggingface.co/deepseek-ai/ESFT-gate-intent-lite",
    "source": "huggingface",
    "repo": "deepseek-ai/ESFT-gate-intent-lite",
-   "downloads": 733,
+   "downloads": 720,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -627,7 +556,7 @@
    "url": "https://huggingface.co/deepseek-ai/ESFT-vanilla-lite",
    "source": "huggingface",
    "repo": "deepseek-ai/ESFT-vanilla-lite",
-   "downloads": 768,
+   "downloads": 758,
    "arxiv": "2407.01906",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -639,7 +568,7 @@
    "url": "https://huggingface.co/deepseek-ai/deepseek-math-7b-instruct",
    "source": "huggingface",
    "repo": "deepseek-ai/deepseek-math-7b-instruct",
-   "downloads": 2133,
+   "downloads": 2123,
    "arxiv": "2402.03300",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -651,7 +580,7 @@
    "url": "https://huggingface.co/deepseek-ai/deepseek-moe-16b-chat",
    "source": "huggingface",
    "repo": "deepseek-ai/deepseek-moe-16b-chat",
-   "downloads": 13195,
+   "downloads": 12795,
    "arxiv": "2401.06066",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -663,7 +592,7 @@
    "url": "https://huggingface.co/Qwen/Qwen-Image-Bench",
    "source": "huggingface",
    "repo": "Qwen/Qwen-Image-Bench",
-   "downloads": 14184,
+   "downloads": 14065,
    "arxiv": "2605.28091",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -675,7 +604,7 @@
    "url": "https://huggingface.co/Qwen/WebWorld-32B",
    "source": "huggingface",
    "repo": "Qwen/WebWorld-32B",
-   "downloads": 2748,
+   "downloads": 2776,
    "arxiv": "2602.14721",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -687,7 +616,7 @@
    "url": "https://huggingface.co/XiaomiMiMo/MiMo-7B-Base",
    "source": "huggingface",
    "repo": "XiaomiMiMo/MiMo-7B-Base",
-   "downloads": 12536,
+   "downloads": 12484,
    "arxiv": "2505.07608",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -699,7 +628,7 @@
    "url": "https://huggingface.co/MiniMaxAI/SynLogic-7B",
    "source": "huggingface",
    "repo": "MiniMaxAI/SynLogic-7B",
-   "downloads": 2295,
+   "downloads": 2332,
    "arxiv": "2505.19641",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -722,7 +651,7 @@
    "url": "https://huggingface.co/zai-org/AutoGLM-Phone-9B",
    "source": "huggingface",
    "repo": "zai-org/AutoGLM-Phone-9B",
-   "downloads": 2711,
+   "downloads": 2731,
    "arxiv": "2411.00820",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -734,7 +663,7 @@
    "url": "https://huggingface.co/zai-org/WebVIA-Agent",
    "source": "huggingface",
    "repo": "zai-org/WebVIA-Agent",
-   "downloads": 482,
+   "downloads": 485,
    "arxiv": "2511.06251",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -746,7 +675,7 @@
    "url": "https://huggingface.co/zai-org/Glyph",
    "source": "huggingface",
    "repo": "zai-org/Glyph",
-   "downloads": 2325,
+   "downloads": 2344,
    "arxiv": "2510.17800",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -758,7 +687,7 @@
    "url": "https://huggingface.co/zai-org/SWE-Dev-32B",
    "source": "huggingface",
    "repo": "zai-org/SWE-Dev-32B",
-   "downloads": 2145,
+   "downloads": 2189,
    "arxiv": "2506.07636",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -770,7 +699,7 @@
    "url": "https://huggingface.co/zai-org/cogagent-9b-20241220",
    "source": "huggingface",
    "repo": "zai-org/cogagent-9b-20241220",
-   "downloads": 503,
+   "downloads": 502,
    "arxiv": "2312.08914",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -793,7 +722,7 @@
    "url": "https://huggingface.co/zai-org/VisionReward-Video",
    "source": "huggingface",
    "repo": "zai-org/VisionReward-Video",
-   "downloads": 2133,
+   "downloads": 2113,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -804,7 +733,7 @@
    "url": "https://huggingface.co/zai-org/glm-edge-v-5b",
    "source": "huggingface",
    "repo": "zai-org/glm-edge-v-5b",
-   "downloads": 802,
+   "downloads": 800,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -815,7 +744,7 @@
    "url": "https://huggingface.co/zai-org/glm-edge-4b-chat",
    "source": "huggingface",
    "repo": "zai-org/glm-edge-4b-chat",
-   "downloads": 1933,
+   "downloads": 1853,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -838,7 +767,7 @@
    "url": "https://huggingface.co/moonshotai/Moonlight-16B-A3B-Instruct",
    "source": "huggingface",
    "repo": "moonshotai/Moonlight-16B-A3B-Instruct",
-   "downloads": 27812,
+   "downloads": 27517,
    "arxiv": "2502.16982",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -850,7 +779,7 @@
    "url": "https://huggingface.co/microsoft/Mage-VL-Cowork",
    "source": "huggingface",
    "repo": "microsoft/Mage-VL-Cowork",
-   "downloads": 6034,
+   "downloads": 5814,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -861,7 +790,7 @@
    "url": "https://huggingface.co/microsoft/Sentiment-Analysis-7B",
    "source": "huggingface",
    "repo": "microsoft/Sentiment-Analysis-7B",
-   "downloads": 2270,
+   "downloads": 2339,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -872,7 +801,7 @@
    "url": "https://huggingface.co/microsoft/UserRepGen-4B",
    "source": "huggingface",
    "repo": "microsoft/UserRepGen-4B",
-   "downloads": 1427,
+   "downloads": 1407,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -883,7 +812,7 @@
    "url": "https://huggingface.co/microsoft/AesCode-32B",
    "source": "huggingface",
    "repo": "microsoft/AesCode-32B",
-   "downloads": 1130,
+   "downloads": 1136,
    "arxiv": "2610.18860",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -895,7 +824,7 @@
    "url": "https://huggingface.co/microsoft/Mage-VL",
    "source": "huggingface",
    "repo": "microsoft/Mage-VL",
-   "downloads": 5217,
+   "downloads": 5191,
    "arxiv": "2607.24904",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -919,7 +848,7 @@
    "url": "https://huggingface.co/microsoft/MagenticBrain",
    "source": "huggingface",
    "repo": "microsoft/MagenticBrain",
-   "downloads": 2770,
+   "downloads": 2817,
    "arxiv": "2505.09388",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -931,7 +860,7 @@
    "url": "https://huggingface.co/microsoft/UniRG-CXR",
    "source": "huggingface",
    "repo": "microsoft/UniRG-CXR",
-   "downloads": 1991,
+   "downloads": 2025,
    "arxiv": "2601.17151",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -943,7 +872,7 @@
    "url": "https://huggingface.co/nvidia/asenavln-4b",
    "source": "huggingface",
    "repo": "nvidia/asenavln-4b",
-   "downloads": 0,
+   "downloads": 235,
    "arxiv": "2609.39207",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -955,7 +884,7 @@
    "url": "https://huggingface.co/nvidia/NV-Reason-PathWSI",
    "source": "huggingface",
    "repo": "nvidia/NV-Reason-PathWSI",
-   "downloads": 368,
+   "downloads": 413,
    "arxiv": "2510.04587",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -967,7 +896,7 @@
    "url": "https://huggingface.co/nvidia/NLD-Uni",
    "source": "huggingface",
    "repo": "nvidia/NLD-Uni",
-   "downloads": 1320,
+   "downloads": 1368,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -978,7 +907,7 @@
    "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct",
    "source": "huggingface",
    "repo": "nvidia/Nemotron-Labs-Sigma-8B-instruct",
-   "downloads": 1279,
+   "downloads": 1349,
    "arxiv": "2610.02665",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -990,7 +919,7 @@
    "url": "https://huggingface.co/ibm-granite/granite-swash-3b-a600m",
    "source": "huggingface",
    "repo": "ibm-granite/granite-swash-3b-a600m",
-   "downloads": 2708,
+   "downloads": 2652,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -1001,7 +930,7 @@
    "url": "https://huggingface.co/allenai/olmicro-2.7b-base",
    "source": "huggingface",
    "repo": "allenai/olmicro-2.7b-base",
-   "downloads": 10640,
+   "downloads": 18119,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -1012,7 +941,7 @@
    "url": "https://huggingface.co/allenai/Bwen-8B",
    "source": "huggingface",
    "repo": "allenai/Bwen-8B",
-   "downloads": 748,
+   "downloads": 737,
    "arxiv": "2512.15586",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1024,7 +953,7 @@
    "url": "https://huggingface.co/allenai/EMO",
    "source": "huggingface",
    "repo": "allenai/EMO",
-   "downloads": 434,
+   "downloads": 427,
    "arxiv": "2605.06663",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1036,7 +965,7 @@
    "url": "https://huggingface.co/tiiuae/Falcon-E-3B-Instruct",
    "source": "huggingface",
    "repo": "tiiuae/Falcon-E-3B-Instruct",
-   "downloads": 899,
+   "downloads": 816,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -1047,7 +976,7 @@
    "url": "https://huggingface.co/01-ai/Yi-Coder-9B-Chat",
    "source": "huggingface",
    "repo": "01-ai/Yi-Coder-9B-Chat",
-   "downloads": 10952,
+   "downloads": 11085,
    "arxiv": "2403.04652",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1059,7 +988,7 @@
    "url": "https://huggingface.co/01-ai/Yi-VL-6B",
    "source": "huggingface",
    "repo": "01-ai/Yi-VL-6B",
-   "downloads": 557,
+   "downloads": 553,
    "arxiv": "2403.04652",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1071,7 +1000,7 @@
    "url": "https://huggingface.co/baichuan-inc/BaichuanMed-OCR-7B",
    "source": "huggingface",
    "repo": "baichuan-inc/BaichuanMed-OCR-7B",
-   "downloads": 2291,
+   "downloads": 2318,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -1082,7 +1011,7 @@
    "url": "https://huggingface.co/baichuan-inc/Baichuan-13B-Base",
    "source": "huggingface",
    "repo": "baichuan-inc/Baichuan-13B-Base",
-   "downloads": 765,
+   "downloads": 756,
    "arxiv": "2104.09864",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1094,7 +1023,7 @@
    "url": "https://huggingface.co/internlm/Sage-Med-Preview",
    "source": "huggingface",
    "repo": "internlm/Sage-Med-Preview",
-   "downloads": 890,
+   "downloads": 1166,
    "arxiv": "2611.34575",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1106,7 +1035,8 @@
    "url": "https://huggingface.co/internlm/Sage-Interaction",
    "source": "huggingface",
    "repo": "internlm/Sage-Interaction",
-   "downloads": 1092,
+   "downloads": 1327,
+   "arxiv": "2612.02084",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -1117,7 +1047,7 @@
    "url": "https://huggingface.co/internlm/AdvancedMathBench-AutoVerifier",
    "source": "huggingface",
    "repo": "internlm/AdvancedMathBench-AutoVerifier",
-   "downloads": 1001,
+   "downloads": 1058,
    "arxiv": "2607.11849",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1129,7 +1059,7 @@
    "url": "https://huggingface.co/internlm/Intern-Decision-4B",
    "source": "huggingface",
    "repo": "internlm/Intern-Decision-4B",
-   "downloads": 5998,
+   "downloads": 6129,
    "arxiv": "2610.22131",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1141,7 +1071,7 @@
    "url": "https://huggingface.co/internlm/Spatial-SSRL-3B",
    "source": "huggingface",
    "repo": "internlm/Spatial-SSRL-3B",
-   "downloads": 237,
+   "downloads": 222,
    "arxiv": "2510.27606",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1153,7 +1083,7 @@
    "url": "https://huggingface.co/internlm/JanusCoderV-8B",
    "source": "huggingface",
    "repo": "internlm/JanusCoderV-8B",
-   "downloads": 1806,
+   "downloads": 1839,
    "arxiv": "2510.23538",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1165,7 +1095,7 @@
    "url": "https://huggingface.co/internlm/JanusCoder-14B",
    "source": "huggingface",
    "repo": "internlm/JanusCoder-14B",
-   "downloads": 2414,
+   "downloads": 2470,
    "arxiv": "2510.23538",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1177,7 +1107,7 @@
    "url": "https://huggingface.co/internlm/CapRL-Eval-3B",
    "source": "huggingface",
    "repo": "internlm/CapRL-Eval-3B",
-   "downloads": 2361,
+   "downloads": 2400,
    "arxiv": "2509.22647",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1189,7 +1119,7 @@
    "url": "https://huggingface.co/internlm/CapRL-3B",
    "source": "huggingface",
    "repo": "internlm/CapRL-3B",
-   "downloads": 2376,
+   "downloads": 2397,
    "arxiv": "2509.22647",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1201,7 +1131,7 @@
    "url": "https://huggingface.co/internlm/OREAL-7B-SFT",
    "source": "huggingface",
    "repo": "internlm/OREAL-7B-SFT",
-   "downloads": 2200,
+   "downloads": 2188,
    "arxiv": "2502.06781",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1213,7 +1143,7 @@
    "url": "https://huggingface.co/internlm/SWE-Fixer-Editor-72B",
    "source": "huggingface",
    "repo": "internlm/SWE-Fixer-Editor-72B",
-   "downloads": 109,
+   "downloads": 108,
    "arxiv": "2501.05040",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1225,7 +1155,7 @@
    "url": "https://huggingface.co/internlm/SWE-Fixer-Retriever-7B",
    "source": "huggingface",
    "repo": "internlm/SWE-Fixer-Retriever-7B",
-   "downloads": 1916,
+   "downloads": 1938,
    "arxiv": "2501.05040",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1237,7 +1167,7 @@
    "url": "https://huggingface.co/ai21labs/Jamba-tiny-random",
    "source": "huggingface",
    "repo": "ai21labs/Jamba-tiny-random",
-   "downloads": 9627,
+   "downloads": 9500,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -1248,7 +1178,7 @@
    "url": "https://huggingface.co/CohereLabs/tiny-aya-en-thinker",
    "source": "huggingface",
    "repo": "CohereLabs/tiny-aya-en-thinker",
-   "downloads": 243,
+   "downloads": 244,
    "arxiv": "2609.10445",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1260,7 +1190,7 @@
    "url": "https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct",
    "source": "huggingface",
    "repo": "CohereLabs/North-Micro-Vision-Instruct",
-   "downloads": 17360,
+   "downloads": 17549,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -1271,7 +1201,7 @@
    "url": "https://huggingface.co/CohereLabs/tiny-aya-fire",
    "source": "huggingface",
    "repo": "CohereLabs/tiny-aya-fire",
-   "downloads": 1698,
+   "downloads": 1629,
    "arxiv": "2603.11510",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1283,7 +1213,7 @@
    "url": "https://huggingface.co/CohereLabs/tiny-aya-earth",
    "source": "huggingface",
    "repo": "CohereLabs/tiny-aya-earth",
-   "downloads": 912,
+   "downloads": 877,
    "arxiv": "2603.11510",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1307,7 +1237,7 @@
    "url": "https://huggingface.co/CohereLabs/tiny-aya-global",
    "source": "huggingface",
    "repo": "CohereLabs/tiny-aya-global",
-   "downloads": 31239,
+   "downloads": 30896,
    "arxiv": "2603.11510",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1319,7 +1249,7 @@
    "url": "https://huggingface.co/CohereLabs/tiny-aya-base",
    "source": "huggingface",
    "repo": "CohereLabs/tiny-aya-base",
-   "downloads": 4887,
+   "downloads": 5509,
    "arxiv": "2603.11510",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1331,7 +1261,7 @@
    "url": "https://huggingface.co/CohereLabs/aya-vision-32b",
    "source": "huggingface",
    "repo": "CohereLabs/aya-vision-32b",
-   "downloads": 265,
+   "downloads": 262,
    "arxiv": "2412.04261",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1343,7 +1273,7 @@
    "url": "https://huggingface.co/CohereLabs/aya-expanse-32b",
    "source": "huggingface",
    "repo": "CohereLabs/aya-expanse-32b",
-   "downloads": 4828,
+   "downloads": 4754,
    "arxiv": "2408.14960",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1367,7 +1297,7 @@
    "url": "https://huggingface.co/ByteDance-Seed/Stable-DiffCoder-8B-Instruct",
    "source": "huggingface",
    "repo": "ByteDance-Seed/Stable-DiffCoder-8B-Instruct",
-   "downloads": 826,
+   "downloads": 928,
    "arxiv": "2601.15892",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1379,7 +1309,7 @@
    "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct",
    "source": "huggingface",
    "repo": "ByteDance-Seed/Seed-OSS-36B-Instruct",
-   "downloads": 50171,
+   "downloads": 51085,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -1390,7 +1320,7 @@
    "url": "https://huggingface.co/ByteDance-Seed/cudaLLM-8B",
    "source": "huggingface",
    "repo": "ByteDance-Seed/cudaLLM-8B",
-   "downloads": 264,
+   "downloads": 270,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -1401,7 +1331,7 @@
    "url": "https://huggingface.co/ByteDance-Seed/Tar-1.5B",
    "source": "huggingface",
    "repo": "ByteDance-Seed/Tar-1.5B",
-   "downloads": 1577,
+   "downloads": 1617,
    "arxiv": "2506.18898",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1413,7 +1343,7 @@
    "url": "https://huggingface.co/ByteDance-Seed/SAIL-7B",
    "source": "huggingface",
    "repo": "ByteDance-Seed/SAIL-7B",
-   "downloads": 213,
+   "downloads": 212,
    "arxiv": "2504.10462",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1425,7 +1355,7 @@
    "url": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct",
    "source": "huggingface",
    "repo": "ByteDance-Seed/Seed-Coder-8B-Instruct",
-   "downloads": 4526,
+   "downloads": 4444,
    "arxiv": "2506.03524",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1437,7 +1367,7 @@
    "url": "https://huggingface.co/ByteDance-Seed/academic-ds-9B",
    "source": "huggingface",
    "repo": "ByteDance-Seed/academic-ds-9B",
-   "downloads": 16061,
+   "downloads": 16713,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -1448,7 +1378,7 @@
    "url": "https://huggingface.co/ByteDance-Seed/UI-TARS-72B-SFT",
    "source": "huggingface",
    "repo": "ByteDance-Seed/UI-TARS-72B-SFT",
-   "downloads": 249,
+   "downloads": 248,
    "arxiv": "2501.12326",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1460,7 +1390,7 @@
    "url": "https://huggingface.co/stepfun-ai/RLVR-8B-0926",
    "source": "huggingface",
    "repo": "stepfun-ai/RLVR-8B-0926",
-   "downloads": 382,
+   "downloads": 387,
    "arxiv": "2601.05593",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1472,7 +1402,7 @@
    "url": "https://huggingface.co/stepfun-ai/PaCoRe-8B",
    "source": "huggingface",
    "repo": "stepfun-ai/PaCoRe-8B",
-   "downloads": 2591,
+   "downloads": 2651,
    "arxiv": "2601.05593",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1484,7 +1414,7 @@
    "url": "https://huggingface.co/stepfun-ai/GELab-Zero-4B-preview",
    "source": "huggingface",
    "repo": "stepfun-ai/GELab-Zero-4B-preview",
-   "downloads": 2300,
+   "downloads": 2347,
    "arxiv": "2512.15431",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1496,7 +1426,7 @@
    "url": "https://huggingface.co/stepfun-ai/StepFun-Formalizer-32B",
    "source": "huggingface",
    "repo": "stepfun-ai/StepFun-Formalizer-32B",
-   "downloads": 352,
+   "downloads": 357,
    "arxiv": "2508.04440",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1508,7 +1438,7 @@
    "url": "https://huggingface.co/stepfun-ai/StepFun-Prover-Preview-32B",
    "source": "huggingface",
    "repo": "stepfun-ai/StepFun-Prover-Preview-32B",
-   "downloads": 2095,
+   "downloads": 2139,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -1519,7 +1449,7 @@
    "url": "https://huggingface.co/inclusionAI/LBS-27B",
    "source": "huggingface",
    "repo": "inclusionAI/LBS-27B",
-   "downloads": 1668,
+   "downloads": 1678,
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -1530,7 +1460,7 @@
    "url": "https://huggingface.co/inclusionAI/Realtime-Venus",
    "source": "huggingface",
    "repo": "inclusionAI/Realtime-Venus",
-   "downloads": 2238,
+   "downloads": 2286,
    "arxiv": "2609.13814",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
@@ -1542,20 +1472,8 @@
    "url": "https://huggingface.co/inclusionAI/LLaDA-UI",
    "source": "huggingface",
    "repo": "inclusionAI/LLaDA-UI",
-   "downloads": 185,
+   "downloads": 168,
    "arxiv": "2609.13287",
-   "confidence": "medium",
-   "reason": "名称不像旗舰系列（无版本号）"
-  },
-  {
-   "model": "ArmorOCR",
-   "company": "AntGroup",
-   "date": "2026-08-20",
-   "url": "https://huggingface.co/inclusionAI/ArmorOCR",
-   "source": "huggingface",
-   "repo": "inclusionAI/ArmorOCR",
-   "downloads": 159,
-   "arxiv": "2608.20122",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
   },
@@ -1566,7 +1484,7 @@
    "url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B",
    "source": "huggingface",
    "repo": "LGAI-EXAONE/K-EXAONE-236B-A23B",
-   "downloads": 5986,
+   "downloads": 5859,
    "arxiv": "2601.01739",
    "confidence": "medium",
    "reason": "名称不像旗舰系列（无版本号）"
