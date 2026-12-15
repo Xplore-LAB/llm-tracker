@@ -29,3 +29,5 @@ SIGIR 官方日期标为 PROPOSED，只进入观望区。NAACL / COLING 共享 A
 2026-12-15 按 [CCF 推荐目录第七版](https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml) 核对会议及期刊全称。IJCAI 为 B 类，AISTATS 和 TII 为 C 类。版本和核对日期见 `meta.classification`，已收录条目的 `classificationSource` 指向目录对应页。`tag.position` 保留领域定位。ARR 为评审机制，中国控制会议与计算复杂性会议虽同缩写 CCC，分级按全称匹配。
 
 2026-12-15 按 [CCC 2027 官网重要日期](https://ccc2027.meeting666.com/) 将初稿截止修订为 2027-01-27，并补记 2026-10-01 投稿开通节点（open）。较早的征文 PDF 初稿日期为 2026-12-15。投稿开通节点和初稿截止节点分别记录。
+
+期刊的 `casRanking` 按 ISSN 核对中科院 2025 升级版大类及 Top 标记。版本与来源见 `journalPolicy.casRanking`。期刊卡片和列表显示已核对的 Top 标签，「仅看 Top」只匹配该字段为真的期刊。

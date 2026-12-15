@@ -59,6 +59,7 @@
       <button type="button" data-layout="cards" aria-pressed="true">卡片</button>
       <button type="button" data-layout="list" aria-pressed="false">列表</button>
     </div>
+    <label>中科院 Top<select id="journal-top"><option value="">全部期刊</option><option value="top">仅看 Top</option></select></label>
     <label>关键词<input id="journal-query" type="search" placeholder="名称、领域或研究方向"></label>
     <label>领域<select id="journal-field"><option value="">全部领域</option></select></label>
     <label>研究方向<select id="journal-topic"><option value="">全部方向</option><option value="agent">Agent</option><option value="llm">LLM</option><option value="industrial">工业控制</option></select></label>
@@ -88,7 +89,11 @@
   for (const year of [...new Set(cards.map(card => card.dataset.year).filter(Boolean))].sort().reverse()) years.add(new Option(year, year));
   const rows = new Map(cards.map(card => {
     const row = document.createElement('tr');
-    const cells = [card.querySelector('h3'), card.dataset.field, card.dataset.ccf === 'unknown' ? '未入 CCF 目录' : 'CCF-' + card.dataset.ccf, card.querySelector('.journal-impact'), card.querySelector('.journal-mode'), card.querySelector('a[href]')];
+    const title = document.createElement('div');
+    title.append(card.querySelector('h3').cloneNode(true));
+    const top = card.querySelector('.journal-top-badge');
+    if (top) title.append(top.cloneNode(true));
+    const cells = [title, card.dataset.field, card.dataset.ccf === 'unknown' ? '未入 CCF 目录' : 'CCF-' + card.dataset.ccf, card.querySelector('.journal-impact'), card.querySelector('.journal-mode'), card.querySelector('a[href]')];
     // Use the official submission link, independently of the metric source link.
     cells[5] = Array.from(card.querySelectorAll('a')).find(a => a.textContent.includes('官方投稿'));
     for (const content of cells) {
@@ -109,6 +114,7 @@
       const d = card.dataset, known = d.if !== '';
       return !invalid && (!query || card.textContent.toLocaleLowerCase().includes(query)) &&
         (!val('topic') || d.topics.split(' ').includes(val('topic'))) && (!val('field') || d.field === val('field')) && (!val('ccf') || d.ccf === val('ccf')) &&
+        (!val('top') || d.casTop === 'true') &&
         (!val('year') || d.year === val('year')) &&
         (!val('metric') || known === (val('metric') === 'known')) &&
         (min === '' || (known && Number(d.if) >= Number(min))) &&

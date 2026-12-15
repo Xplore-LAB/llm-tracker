@@ -20,8 +20,16 @@ def build():
     policy = data['meta']['classification']
     directory = (f'<a href="{esc(policy["url"])}" target="_blank" rel="noopener noreferrer">'
                  f'{esc(policy["edition"])} ↗</a> · 分级核对 {esc(policy["checkedAt"])}')
+    cas_policy = data['journalPolicy'].get('casRanking')
+    cas_directory = (f' <a href="{esc(cas_policy["source"])}" target="_blank" rel="noopener noreferrer">'
+                     f'中科院期刊分区表 {cas_policy["year"]} 升级版 ↗</a>。' if cas_policy else '')
     cards = []
     for journal in data['journals']:
+        cas_ranking = journal.get('casRanking', {})
+        cas_top = bool(cas_policy and cas_ranking.get('top') is True)
+        badge = (f'<div class="journal-top-badge">中科院 Top'
+                 f'<span>{esc(cas_ranking["subject"])} {cas_ranking["zone"]} 区 · {cas_policy["year"]}</span></div>'
+                 if cas_top else '')
         grade = 'CCF-' + journal['ccf'] if journal['ccf'] else '未入 CCF 目录'
         mode = '每月 1 日 23:59 Honolulu（UTC-10）截止' if journal['mode'] == 'monthly' else '普通稿件滚动投稿，特刊另看 CFP'
         checked = '投稿细则核验 ' + journal['checkedAt'] if journal['checkedAt'] else '官方入口已收录，投稿细则待复核'
@@ -30,12 +38,12 @@ def build():
         impact = (f'<a href="{esc(metric["source"])}" target="_blank" rel="noopener noreferrer">JIF {metric["value"]} · {metric["year"]} ↗</a>' if metric else 'JIF 待核验')
         value = str(metric['value']) if metric else ''
         year = str(metric['year']) if metric else ''
-        cards.append(f'''<article class="journal-card" data-name="{esc(journal['name'])}" data-field="{esc(journal['field'])}" data-ccf="{esc(journal['ccf'] or 'unknown')}" data-if="{value}" data-year="{year}" data-topics="{esc(" ".join(journal.get("priorityTopics", [])))}"><div class="journal-grade">{esc(grade)} · {esc(journal['field'])}</div>
-<h3>{esc(journal['name'])}</h3><p class="journal-impact">{impact}</p><p class="journal-full">{esc(journal['full'])}</p>
+        cards.append(f'''<article class="journal-card" data-name="{esc(journal['name'])}" data-field="{esc(journal['field'])}" data-cas-top="{str(cas_top).lower()}" data-ccf="{esc(journal['ccf'] or 'unknown')}" data-if="{value}" data-year="{year}" data-topics="{esc(" ".join(journal.get("priorityTopics", [])))}"><div class="journal-grade">{esc(grade)} · {esc(journal['field'])}</div>
+<h3>{esc(journal['name'])}</h3>{badge}<p class="journal-impact">{impact}</p><p class="journal-full">{esc(journal['full'])}</p>
 <p>{esc(journal['note'])}</p><p class="journal-fit">匹配建议：{esc(journal.get('submissionFit', ''))}</p><p class="journal-mode">{esc(mode)}</p>
 <p><a href="{esc(journal['guide'])}" target="_blank" rel="noopener noreferrer">官方投稿指南 / 官网 ↗</a> {source}</p>
 <small>{esc(checked)}</small></article>''')
-    section = '<!-- JOURNALS_START -->\n<section id="conference-journals" hidden><h2>期刊投稿 · CCF 分级与领域期刊</h2><p class="journal-intro">投稿信息更新 ' + esc(data['meta'].get('journalsUpdated', data['meta']['updated'])) + ' · ' + str(len(cards)) + ' 本期刊。' + directory + '。普通稿件按各刊规则投稿，特刊截止日期见官方征稿通知。</p><div class="journal-grid">' + '\n'.join(cards) + '</div></section>\n<!-- JOURNALS_END -->'
+    section = '<!-- JOURNALS_START -->\n<section id="conference-journals" hidden><h2>期刊投稿 · CCF 分级与领域期刊</h2><p class="journal-intro">投稿信息更新 ' + esc(data['meta'].get('journalsUpdated', data['meta']['updated'])) + ' · ' + str(len(cards)) + ' 本期刊。' + directory + '。' + cas_directory + '普通稿件按各刊规则投稿，特刊截止日期见官方征稿通知。</p><div class="journal-grid">' + '\n'.join(cards) + '</div></section>\n<!-- JOURNALS_END -->'
     page = ROOT / 'research/index.html'
     content = page.read_text()
     if '<!-- JOURNALS_START -->' in content:
