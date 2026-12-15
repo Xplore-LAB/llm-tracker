@@ -21,13 +21,20 @@
 @media(max-width:480px){.journal-controls{gap:10px}.journal-controls label{max-width:100%}.journal-controls input[type=search]{width:190px}}
 #conference-controls,#conference-results,#conference-list,#conference-notes{position:relative;z-index:1;max-width:1116px;margin:12px auto}
 #conference-controls[hidden],#conference-results[hidden],#conference-list[hidden],#conference-notes[hidden]{display:none}
-#conference-controls{display:block}
+#conference-controls{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px;padding:11px 0 8px;border-bottom:1px solid rgba(138,130,112,.3)}
+#conference-controls > .conference-filter-row{width:100%;align-items:center}
+#conference-query{flex:1 1 160px;width:auto}
+.conference-archive{font-size:.8rem;color:inherit;text-underline-offset:3px;white-space:nowrap}
+#conference-controls #conference-reset{font-size:.75rem;padding:3px 7px}
+#conference-reset[hidden]{display:none}
 .conference-filter-row{display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px}
-#conference-more{margin-top:8px}
+#conference-more[open]{width:100%}
 #conference-more summary,#conference-notes summary{font-size:.8rem;font-weight:600;cursor:pointer}
 #conference-more .conference-filter-row{margin-top:8px}
 #conference-notes{margin-top:24px}
 #conference-notes .journal-intro{margin:8px 0}
+.conference-legends{margin:10px 0}
+.conference-legends .legend{justify-content:flex-start}
 #conference-notes .caveat,#conference-notes .stats{margin-left:0;margin-right:0}
 #conference-notes a,#conference-journals .journal-intro a{color:inherit;text-underline-offset:3px}
 #tlwrap .pasttoggle{display:none}
@@ -39,6 +46,9 @@
 @media(max-width:560px){
   #conference-controls,#conference-results,#conference-list,#conference-notes{margin-left:13px;margin-right:13px}
   .conference-filter-row label{flex:1 1 115px}
+  #conference-controls .journal-layout{flex-basis:100%}
+  #conference-controls .journal-layout button{flex:1}
+  #conference-query{flex-basis:110px;min-width:0}
 }
 #conference-frontier{position:relative;z-index:1;max-width:1116px;margin:24px auto;padding:20px;border:1px solid rgba(138,130,112,.4);border-radius:9px;box-sizing:border-box}
 #conference-frontier[hidden],.frontier-domain[hidden],.frontier-venue[hidden]{display:none}

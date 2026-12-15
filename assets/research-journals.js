@@ -157,33 +157,41 @@
   controls.hidden = true;
   controls.innerHTML = `
     <div class="conference-filter-row">
-      <div class="journal-layout" role="group" aria-label="会议展示形式">
-        <button type="button" data-conf-layout="timeline" aria-pressed="true">时间轴</button>
-        <button type="button" data-conf-layout="list" aria-pressed="false">列表</button>
+      <div class="journal-layout" role="group" aria-label="会议查看方式">
+        <button type="button" data-conf-group="time" aria-pressed="false">按时间</button>
+        <button type="button" data-conf-group="series" aria-pressed="false">按会议</button>
+        <button type="button" data-conf-list aria-pressed="false">列表</button>
       </div>
-      <label>CCF 等级<select id="conference-tier"><option value="">全部等级</option></select></label>
-      <label>节点类型<select id="conference-type"><option value="">全部节点</option></select></label>
-      <button type="button" id="conference-reset">重置筛选</button>
+      <input id="conference-query" type="search" aria-label="搜索会议或节点" placeholder="搜索会议或节点">
+      <select id="conference-tier" aria-label="CCF 等级"><option value="">全部等级</option></select>
     </div>
     <details id="conference-more">
       <summary>更多筛选</summary>
       <div class="conference-filter-row">
+        <label>会议领域<select id="conference-field"></select></label>
+        <label>准备阶段<select id="conference-stage"><option value="all">全部阶段</option></select></label>
+        <label>节点类型<select id="conference-type"><option value="">全部节点</option></select></label>
         <label>研究方向<select id="conference-topic"><option value="">全部方向</option><option value="agent">Agent</option><option value="llm">LLM</option><option value="industrial">工业控制</option></select></label>
         <label>日期起<input id="conference-start" type="date"></label>
         <label>日期止<input id="conference-end" type="date"></label>
         <label>时间状态<select id="conference-status"><option value="upcoming">当前及未来</option><option value="all">全部（含历史）</option><option value="past">已结束</option></select></label>
         <label>列表排序<select id="conference-sort"><option value="date-asc">日期从近到远</option><option value="date-desc">日期从远到近</option><option value="priority">研究方向优先</option><option value="tier">CCF 等级</option><option value="name">会议名称 A–Z</option></select></label>
       </div>
-    </details>`;
+    </details>
+    <a class="conference-archive" href="./conf/">会议志 ↗</a>
+    <button type="button" id="conference-reset" hidden>重置筛选</button>`;
   const stats = document.getElementById('stats');
   const caveat = document.getElementById('caveat');
   const notes = document.createElement('details');
   notes.id = 'conference-notes';
   notes.hidden = true;
-  notes.innerHTML = '<summary>数据与分级说明</summary><p id="conference-priorities" class="journal-intro"></p>';
+  notes.innerHTML = '<summary>图例与数据说明</summary><div class="conference-legends"></div><p id="conference-priorities" class="journal-intro"></p>';
   const priorities = notes.querySelector('p');
+  const legends = notes.querySelector('.conference-legends');
   document.getElementById('watchwrap').after(notes);
-  document.getElementById('countdown').before(controls);
+  const toolbar = document.getElementById('toolbar');
+  const countdown = document.getElementById('countdown');
+  toolbar.after(controls);
   const status = document.createElement('p');
   status.id = 'conference-results'; status.className = 'journal-results';
   status.setAttribute('role', 'status'); status.hidden = true;
@@ -198,6 +206,12 @@
   TYPES.wip = ['在研论文', '#6b5b95'];
   T2STAGE.commit = T2STAGE.revision = T2STAGE.wip = 'other';
   STAGES.other = ['其他节点', '#756954'];
+  const field = controls.querySelector('#conference-field');
+  const stage = controls.querySelector('#conference-stage');
+  const search = controls.querySelector('#conference-query');
+  const reset = controls.querySelector('#conference-reset');
+  for (const [key, name] of FIELDS) field.add(new Option(name, key));
+  for (const [key, [name]] of Object.entries(STAGES)) stage.add(new Option(name, key));
   const submissions = new Map();
   const rounds = [];
   const deadlines = new Set();
@@ -237,7 +251,7 @@
   shortlist.innerHTML = `<div class="submission-heading"><h2>近期可投</h2><span>按最早截止日排序，每个系列显示最近一轮</span>
     <button type="button" aria-controls="submission-items" aria-expanded="false"></button></div>
     <ol id="submission-items"></ol>`;
-  document.getElementById('toolbar').after(shortlist);
+  status.after(shortlist);
   const list = shortlist.querySelector('ol');
   const more = shortlist.querySelector('button');
   const localTime = new Intl.DateTimeFormat('zh-CN', {
@@ -368,6 +382,19 @@
     if (!C?.events) return;
     if (community) updateFrontier();
     if (!conference) return;
+    toolbar.style.display = 'none';
+    countdown.style.display = 'none';
+    // The controls above take the place of the grouping bar rendered by the timeline.
+    timeline.querySelector('.gbar')?.remove();
+    const timelineLegends = timeline.querySelectorAll('.legend');
+    if (timelineLegends.length) legends.replaceChildren(...timelineLegends);
+    field.value = F;
+    stage.value = STAGE;
+    if (search.value !== Q) search.value = Q;
+    reset.hidden = !(
+      Q || F !== 'all' || STAGE !== 'all' || val('tier') || val('type') || val('topic') ||
+      val('start') || val('end') || val('status') !== 'upcoming' || val('sort') !== 'date-asc'
+    );
     updateWatch();
     if (!initialized) {
       const directory = C.meta.classification;
@@ -419,23 +446,39 @@
     }));
     timeline.style.display = layout === 'list' ? 'none' : '';
     status.textContent = invalidDates() ? '起始日期不能晚于结束日期，请调整区间。' :
-      `显示 ${events.length} / ${C.events.length} 个已公布日期节点` + (events.length ? ' · 待核验条目见下方观望区' : ' · 暂无匹配结果，请调整或重置筛选');
-    for (const button of controls.querySelectorAll('[data-conf-layout]')) button.setAttribute('aria-pressed', String(button.dataset.confLayout === layout));
+      `显示 ${events.length} / ${C.events.length} 个日期节点` + (events.length ? '' : ' · 暂无匹配结果，请调整或重置筛选');
+    for (const button of controls.querySelectorAll('[data-conf-group]')) {
+      button.setAttribute('aria-pressed', String(layout !== 'list' && button.dataset.confGroup === GROUP));
+    }
+    controls.querySelector('[data-conf-list]').setAttribute('aria-pressed', String(layout === 'list'));
   };
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && (VIEW === 'conf' || VIEW === 'frontier') && C?.events) render();
   });
-  controls.addEventListener('input', () => { if (VIEW === 'conf') render(); });
-  controls.addEventListener('change', () => { if (VIEW === 'conf') render(); });
+  controls.addEventListener('input', event => {
+    if (event.target === search) onQ(search.value);
+    if (event.target.type === 'date') render();
+  });
+  controls.addEventListener('change', event => {
+    if (event.target === field) F = field.value;
+    if (event.target === stage) STAGE = stage.value;
+    if (event.target.matches('select')) render();
+  });
   controls.addEventListener('click', event => {
     const button = event.target.closest('button');
-    if (button?.dataset.confLayout) { layout = button.dataset.confLayout; render(); }
-    if (button?.id === 'conference-reset') {
-      for (const input of controls.querySelectorAll('input,select')) {
-        input.value = input.id === 'conference-sort' ? 'date-asc' : input.id === 'conference-status' ? 'upcoming' : '';
-      }
+    if (button?.dataset.confGroup) {
+      layout = 'timeline';
+      setGroup(button.dataset.confGroup);
+    } else if (button?.hasAttribute('data-conf-list')) {
+      layout = 'list';
+      render();
+    } else if (button === reset) {
+      for (const id of ['tier', 'type', 'topic', 'start', 'end']) controls.querySelector('#conference-' + id).value = '';
+      controls.querySelector('#conference-status').value = 'upcoming';
+      controls.querySelector('#conference-sort').value = 'date-asc';
       F = 'all'; STAGE = 'all'; Q = '';
-      renderToolbar(); render();
+      render();
+      search.focus();
     }
   });
 
