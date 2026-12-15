@@ -274,10 +274,13 @@
     }
   }
   more.addEventListener('click', () => expand(more.getAttribute('aria-expanded') !== 'true'));
+  const topConferenceTier = 'CCF-A';
+  const conferenceTierLabel = tier => tier === topConferenceTier ? 'Top · CCF-A' : tier;
   function tierBadge(series) {
     const badge = document.createElement('em');
     badge.className = 'conference-grade';
-    badge.textContent = series.tag.tier;
+    badge.textContent = conferenceTierLabel(series.tag.tier);
+    badge.classList.toggle('conference-top-grade', series.tag.tier === topConferenceTier);
     badge.title = series.classificationNote || C.meta.classification?.edition || series.tag.tier;
     return badge;
   }
@@ -395,6 +398,11 @@
     timeline.querySelector('.gbar')?.remove();
     const timelineLegends = timeline.querySelectorAll('.legend');
     if (timelineLegends.length) legends.replaceChildren(...timelineLegends);
+    for (const badge of timeline.querySelectorAll('.stag')) {
+      if (badge.textContent.trim() !== topConferenceTier) continue;
+      badge.textContent = conferenceTierLabel(topConferenceTier);
+      badge.classList.add('conference-top-grade');
+    }
     field.value = F;
     stage.value = STAGE;
     if (search.value !== Q) search.value = Q;
@@ -411,11 +419,12 @@
         source.target = '_blank';
         source.rel = 'noopener noreferrer';
         source.textContent = directory.edition + ' ↗';
-        priorities.append(source, ' 仅适用于主会 Full / Regular Paper。');
+        priorities.append(source, ' 本页的会议 Top 指 CCF-A，适用于目录所列会议的主会 Full / Regular Paper。');
       }
       const tiers = new Set(Object.values(C.series).map(s => s.tag?.tier).filter(Boolean));
       for (const tier of [...tiers].sort((a, b) => tierRank(a) - tierRank(b))) {
-        controls.querySelector('#conference-tier').add(new Option(tier, tier));
+        const label = tier === topConferenceTier ? '仅看 Top（CCF-A）' : tier;
+        controls.querySelector('#conference-tier').add(new Option(label, tier));
       }
       for (const [key, [name]] of Object.entries(TYPES)) controls.querySelector('#conference-type').add(new Option(name, key));
       initialized = true;
@@ -437,7 +446,14 @@
     body.replaceChildren(...events.map(event => {
       const series = C.series[event.s], row = document.createElement('tr');
       cell(row, series.name);
-      cell(row, [series.tag.focus || fieldNames[series.field] || series.field, series.tag.tier, series.tag.position].filter(Boolean).join(' / '));
+      const area = series.tag.focus || fieldNames[series.field] || series.field;
+      if (series.tag.tier === topConferenceTier) {
+        const grade = document.createElement('div');
+        grade.append(area, tierBadge(series));
+        cell(row, grade);
+      } else {
+        cell(row, [area, series.tag.tier, series.tag.position].filter(Boolean).join(' / '));
+      }
       cell(row, series.submissionFit);
       cell(row, event.label || TYPES[event.t]?.[0]);
       cell(row, event.d + (event.e ? ' 至 ' + event.e : ''));
