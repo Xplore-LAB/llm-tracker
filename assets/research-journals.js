@@ -157,6 +157,11 @@
 (() => {
   const timeline = document.getElementById('tlwrap');
   if (!timeline) return;
+  try {
+    if (!localStorage.getItem('llm-research-conf-group')) GROUP = 'series';
+  } catch {
+    GROUP = 'series';
+  }
   const controls = document.createElement('div');
   controls.id = 'conference-controls';
   controls.className = 'journal-controls conference-controls';
@@ -258,7 +263,12 @@
   shortlist.innerHTML = `<div class="submission-heading"><h2>近期可投</h2><span>按最早截止日排序，每个系列显示最近一轮</span>
     <button type="button" aria-controls="submission-items" aria-expanded="false"></button></div>
     <ol id="submission-items"></ol>`;
-  status.after(shortlist);
+  const foldedShortlist = document.createElement('details');
+  foldedShortlist.id = 'conference-shortlist';
+  foldedShortlist.hidden = true;
+  const shortlistSummary = document.createElement('summary');
+  foldedShortlist.append(shortlistSummary);
+  status.after(foldedShortlist, shortlist);
   const list = shortlist.querySelector('ol');
   const more = shortlist.querySelector('button');
   const localTime = new Intl.DateTimeFormat('zh-CN', {
@@ -284,14 +294,25 @@
     badge.title = series.classificationNote || C.meta.classification?.edition || series.tag.tier;
     return badge;
   }
-  function renderSubmissions(events) {
+  function submissionRounds(events) {
     const visible = new Set(events);
     const seen = new Set();
-    const entries = rounds.filter(({first, paper}) => {
+    return rounds.filter(({first, paper}) => {
       if (seen.has(paper.s) || (!visible.has(first) && !visible.has(paper))) return false;
       seen.add(paper.s);
       return true;
     });
+  }
+  function submissionDates({first, paper}) {
+    if (first === paper) return paper.d + ' 截稿';
+    const paperDate = first.d.slice(0, 4) === paper.d.slice(0, 4) ? paper.d.slice(5) : paper.d;
+    return first.d + ' 摘要 · ' + paperDate + ' 全文';
+  }
+  function renderSubmissions(entries, grouped) {
+    if (grouped && !foldedShortlist.contains(shortlist)) foldedShortlist.append(shortlist);
+    if (!grouped && foldedShortlist.contains(shortlist)) foldedShortlist.after(shortlist);
+    foldedShortlist.hidden = !grouped || !entries.length;
+    shortlistSummary.textContent = '近期可投 · ' + entries.length + ' 个会议';
     shortlist.hidden = !entries.length;
     list.replaceChildren(...entries.map(({first, paper}) => {
       const item = document.createElement('li');
@@ -304,9 +325,7 @@
       link.textContent = series.name + ' ↗';
       link.append(tierBadge(series));
       const dates = document.createElement('strong');
-      const paperDate = first.d.slice(0, 4) === paper.d.slice(0, 4) ? paper.d.slice(5) : paper.d;
-      dates.textContent = first === paper ? paper.d + ' 截稿'
-        : first.d + ' 摘要 · ' + paperDate + ' 全文';
+      dates.textContent = submissionDates({first, paper});
       const detail = document.createElement('span');
       detail.textContent = paper.label;
       const time = document.createElement('small');
@@ -318,6 +337,67 @@
       return item;
     }));
     expand(more.getAttribute('aria-expanded') === 'true');
+  }
+  const expandedConferences = new Set([location.hash.slice(1)].filter(Boolean));
+  function foldConferenceGroups(entries, events) {
+    const groups = Array.from(timeline.querySelectorAll(':scope > .sgroup'));
+    const upcoming = new Map(entries.map((round, index) => ['s-' + round.paper.s, {round, index}]));
+    const lastByGroup = new Map();
+    for (const event of events) {
+      const id = 's-' + event.s;
+      const previous = lastByGroup.get(id);
+      if (!previous || (event.e || event.d) >= (previous.e || previous.d)) lastByGroup.set(id, event);
+    }
+    const order = group => upcoming.get(group.id)?.index ?? groups.length;
+    groups.sort((a, b) => order(a) - order(b));
+    for (const group of groups) {
+      const head = group.querySelector('.sg-head');
+      const name = head.querySelector('.sg-name');
+      const grade = head.querySelector('.stag:not(.focus)');
+      const next = head.querySelector('.sg-next');
+      const count = group.querySelectorAll('.evrow').length;
+
+      const disclosure = document.createElement('details');
+      disclosure.className = 'sgroup conference-disclosure';
+      disclosure.id = group.id;
+      disclosure.style.cssText = group.style.cssText;
+      disclosure.open = expandedConferences.has(disclosure.id);
+      const summary = document.createElement('summary');
+      const identity = document.createElement('span');
+      identity.className = 'conference-identity';
+      identity.append(name);
+      if (grade) identity.append(grade);
+
+      const keyDate = document.createElement('span');
+      keyDate.className = 'conference-key-date';
+      const entry = upcoming.get(group.id);
+      const last = lastByGroup.get(group.id);
+      if (entry) {
+        keyDate.textContent = submissionDates(entry.round);
+      } else if (last && next?.classList.contains('done')) {
+        keyDate.textContent = (last.e || last.d) + ' · ' + (last.label || TYPES[last.t]?.[0] || '已结束');
+      } else {
+        keyDate.textContent = next?.textContent.replace(/^最近：/, '') || '';
+      }
+      next?.remove();
+      const meta = document.createElement('span');
+      meta.className = 'conference-node-count';
+      meta.textContent = count + ' 个节点';
+
+      summary.append(identity, keyDate, meta);
+      const panel = document.createElement('div');
+      panel.className = 'conference-disclosure-body';
+      panel.append(...group.children);
+      disclosure.append(summary, panel);
+      group.remove();
+      timeline.append(disclosure);
+      disclosure.addEventListener('toggle', () => {
+        if (!disclosure.isConnected) return;
+        if (disclosure.open) expandedConferences.add(disclosure.id);
+        else expandedConferences.delete(disclosure.id);
+      });
+    }
+    return groups.length;
   }
   // Keep a still-live AoE deadline on the timeline after local midnight.
   // Tables and filters always use the original official date.
@@ -389,6 +469,7 @@
     controls.hidden = !conference; status.hidden = !conference;
     wrapper.hidden = !conference || layout !== 'list';
     shortlist.hidden = !conference;
+    foldedShortlist.hidden = true;
     if (!C?.events) return;
     if (community) updateFrontier();
     if (!conference) return;
@@ -430,7 +511,10 @@
       initialized = true;
     }
     const events = confVisible();
-    renderSubmissions(events);
+    const entries = submissionRounds(events);
+    const grouped = layout !== 'list' && GROUP === 'series';
+    renderSubmissions(entries, grouped);
+    const groupCount = grouped ? foldConferenceGroups(entries, events) : 0;
     const fieldNames = Object.fromEntries(FIELDS);
     const sort = val('sort');
     events.sort((a, b) => {
@@ -469,7 +553,9 @@
     }));
     timeline.style.display = layout === 'list' ? 'none' : '';
     status.textContent = invalidDates() ? '起始日期不能晚于结束日期，请调整区间。' :
-      `显示 ${events.length} / ${C.events.length} 个日期节点` + (events.length ? '' : ' · 暂无匹配结果，请调整或重置筛选');
+      (grouped && events.length ? `显示 ${groupCount} 个会议 · ${events.length} 个日期节点` :
+        `显示 ${events.length} / ${C.events.length} 个日期节点`) +
+      (events.length ? '' : ' · 暂无匹配结果，请调整或重置筛选');
     for (const button of controls.querySelectorAll('[data-conf-group]')) {
       button.setAttribute('aria-pressed', String(layout !== 'list' && button.dataset.confGroup === GROUP));
     }
