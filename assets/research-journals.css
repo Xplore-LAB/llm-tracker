@@ -38,3 +38,36 @@
 #conference-frontier a{font-size:.75rem;color:#2e5e8a;text-underline-offset:3px}.frontier-sources ul{padding-left:20px}.frontier-sources li{font-size:.78rem;line-height:1.8;margin:8px 0}.frontier-sources span{display:block;opacity:.75}
 .dark #conference-frontier a{color:#9fc4e4}
 @media(max-width:1160px){#conference-frontier{margin-left:22px;margin-right:22px}}
+
+/* First required submission dates, in the research log's existing palette. */
+#submission-dates{position:relative;max-width:1160px;margin:18px auto 12px;padding:0 22px}
+.submission-heading{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin-bottom:9px}
+.submission-heading h2{font-size:1.05rem}
+.submission-heading span,#submission-items small{font-size:.73rem;color:#615e53}
+.submission-heading button{font:inherit;font-weight:600;font-size:.78rem;margin-left:auto;border:0;background:none;cursor:pointer;color:#2e5e8a;padding:5px 0}
+#submission-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none}
+#submission-items li{position:relative;padding:13px 15px;background:#fbf8ef;border:1px solid #d8d2c0;border-top:3px solid #2e5e8a;border-radius:7px;line-height:1.6}
+#submission-items a{color:#2e5e8a;font-size:.88rem;font-weight:700;text-decoration:none}
+#submission-items a::after{content:"";position:absolute;inset:0}
+#submission-items a:hover,.submission-heading button:hover{text-decoration:underline}
+#submission-items strong,#submission-items span,#submission-items small{display:block}
+#submission-items strong{font-size:.81rem;font-variant-numeric:tabular-nums;margin:5px 0 2px}
+#submission-items span{font-size:.75rem}
+#submission-items li.urgent{border-top-color:#b03a2e}
+#submission-items .urgent strong{color:#a73329}
+@media(max-width:1000px){#submission-items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  #submission-dates{padding:0 13px}
+  .submission-heading span{order:3;width:100%}
+  #submission-items{grid-template-columns:1fr;gap:6px}
+  #submission-items li:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:9px 11px;align-items:baseline;border-top-width:1px;border-left:3px solid #2e5e8a}
+  #submission-items li.urgent:not([hidden]){border-left-color:#b03a2e}
+  #submission-items strong{font-size:.73rem;text-align:right;margin:0;align-self:center}
+  #submission-items small{text-align:right;align-self:center}
+  #submission-items a{font-size:.82rem}
+  #submission-items small,#submission-items span{font-size:.70rem}
+}
+@media(max-width:365px){
+  #submission-items li:not([hidden]){display:block}
+  #submission-items strong,#submission-items small{text-align:left}
+}

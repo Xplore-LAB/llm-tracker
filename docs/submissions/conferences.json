@@ -3,24 +3,24 @@
     "purpose": "科研会议时间轴：AI 顶会与控制/机器人会议的投稿节点、通知日与会期，帮助提前规划投稿与参会",
     "fields": {
       "series": "会议系列：name 简称 / full 全称 / org 主办方 / field 领域（ai=AI 顶会，control=控制与机器人）/ color",
-      "events": "节点：s=系列键，t=类型（abs 摘要截稿 / sub 全文截稿 / prop 提案截稿 / cam 终稿 / noti 录用通知 / conf 会期），d=日期 YYYY-MM-DD，e=会期结束日（仅 conf），label=节点说明，note=时区或补充，url=官方来源",
-      "watch": "官方尚未公布日期的观望项：s=系列键，item=待公布内容，note=参考信息（非官方口径会标注），url=信息来源",
+      "events": "s 关联会议系列，t 区分摘要 abs、初稿 sub、提案 prop、承诺 commit、受邀修订 revision、在研论文 wip、通知 noti、终稿 cam、会期 conf。d 和 e 为官方起止日期。deadlineAt 为含时区的截止时间，abstractDate 关联同一轮必交摘要，via 标注评审入口。",
+      "watch": "观望区保留未公布、待核验或采用特殊评审机制的会议，已确定的会期单独进入时间轴。",
       "series.hist": "往届情况：text 为最近一届已举办会议的年份/城市/会期/录用数据（口径逐条标注：官方公告、官方复盘、录用通知口径、官方未公布），url 为来源",
       "series.tag": "会议定位标签：focus 为研究方向，tier 为水平分级",
       "series.about": "会议沿革：founded 创办年份 / org 主办方 / freq 频率 / intro 简介 / url 来源，全部经官方来源核实"
     },
-    "snapshot": "2026-10-10 增量核验：CVPR 2027、IJCAI 2027、ICSE 2027、AAAI 2027、ICLR 2027 与 KDD 2027 第一轮；其余节点保留 2026-09-01 核验记录。",
+    "snapshot": "有必交摘要的会议先看摘要截止日。已交摘要的作者可在完整时间轴查看全文截止日",
     "caveats": [
-      "截稿时区以官方公告为准，AoE = UTC-12（地球上最后进入当天的地方）",
-      "观望区条目为官方未公布（TBD），第三方聚合站从往届外推的预测日期一律不采信",
-      "NeurIPS 2026 为三站点联办，会期按整体跨度（12-06 至 12-13）展示",
-      "会议日期与投稿节点可能延期或调整，投稿前务必回到官方页面复核",
-      "往届情况的录用数据分两级口径：官方公告/官方复盘 与 录用通知口径（官网未设统计页，经多家机构官方稿交叉印证），逐条已标注；官方未公布者一律留空不推测",
-      "会议标签分级口径：CCF-A/B/C 依据《中国计算机学会推荐国际学术会议和期刊目录（2026 年）》，ICLR 为 2026 版新晋 A 类，COLM 创办时间短未收录；控制领域会议无 CCF 目录，「控制三大顶会」「国内旗舰大会」等为学科共识描述"
+      "日期沿用官网时区，AoE 为 UTC−12。未注明时刻的节点请查投稿系统",
+      "初次投稿统计不含提案、在研论文、承诺、受邀修订和终稿",
+      "待定日期保留在观望区，核验日期见节点列表",
+      "录用统计逐项标明出处",
+      "CCF 等级沿用站内 2026 版目录，适用于主会正式论文。控制领域的学科定位单独标注"
     ]
   },
   "meta": {
-    "updated": "2026-10-11"
+    "updated": "2026-12-15",
+    "journalsUpdated": "2026-10-11"
   },
   "series": {
     "neurips": {
@@ -80,7 +80,9 @@
         "llm"
       ],
       "submissionFit": "适合 Agent / LLM 方法研究；具体投稿范围与日期以目标届次官方 CFP 为准。",
-      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证"
+      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
+      "fitSource": "https://iclr.cc/Conferences/2027/Dates",
+      "fitCheckedAt": "2026-12-15"
     },
     "aaai": {
       "name": "AAAI 2027",
@@ -138,7 +140,9 @@
         "llm"
       ],
       "submissionFit": "适合 Agent / LLM 方法研究；具体投稿范围与日期以目标届次官方 CFP 为准。",
-      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证"
+      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
+      "fitSource": "https://cvpr.thecvf.com/Conferences/2027/Dates",
+      "fitCheckedAt": "2026-12-15"
     },
     "icml": {
       "name": "ICML 2027",
@@ -157,7 +161,7 @@
       "about": {
         "founded": "1980",
         "org": "IMLS 国际机器学习学会",
-        "freq": "每年一届（7 月）",
+        "freq": "每年一届",
         "intro": "1980 年创办（首届卡内基梅隆大学，时为研讨会），1993 年改为现名，机器学习三大顶会之一。",
         "url": "https://machinelearning.org"
       },
@@ -166,8 +170,10 @@
         "agent",
         "llm"
       ],
-      "submissionFit": "适合 Agent / LLM 方法研究；具体投稿范围与日期以目标届次官方 CFP 为准。",
-      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证"
+      "submissionFit": "适合机器学习方法、理论与实证研究。主会采用两阶段评审。",
+      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
+      "fitSource": "https://icml.cc/Conferences/2027/Dates",
+      "fitCheckedAt": "2026-12-15"
     },
     "acl": {
       "name": "ACL 2027",
@@ -195,8 +201,10 @@
         "agent",
         "llm"
       ],
-      "submissionFit": "适合 Agent / LLM 方法研究；具体投稿范围与日期以目标届次官方 CFP 为准。",
-      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证"
+      "submissionFit": "语言模型、自然语言处理与评测。新稿通过 ARR 送审，获得评审后再向 ACL 提交承诺。",
+      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
+      "fitSource": "https://2027.aclweb.org/",
+      "fitCheckedAt": "2026-12-15"
     },
     "arr": {
       "name": "ARR",
@@ -223,8 +231,10 @@
         "agent",
         "llm"
       ],
-      "submissionFit": "适合 Agent / LLM 方法研究；具体投稿范围与日期以目标届次官方 CFP 为准。",
-      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证"
+      "submissionFit": "ACL 系列会议共用的评审入口。2027 年 1 月周期的新稿截止日列在 ACL 2027 下。",
+      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
+      "fitSource": "https://aclrollingreview.org/dates",
+      "fitCheckedAt": "2026-12-15"
     },
     "emnlp": {
       "name": "EMNLP 2026",
@@ -281,8 +291,10 @@
         "agent",
         "llm"
       ],
-      "submissionFit": "适合 Agent / LLM 方法研究；具体投稿范围与日期以目标届次官方 CFP 为准。",
-      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证"
+      "submissionFit": "适合数据挖掘、时序建模和知识发现研究。第二轮必须先提交实质性摘要。",
+      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
+      "fitSource": "https://kdd2027.kdd.org/research-track-call-for-papers/",
+      "fitCheckedAt": "2026-12-15"
     },
     "colm": {
       "name": "COLM 2026",
@@ -339,7 +351,9 @@
         "llm"
       ],
       "submissionFit": "适合 Agent / LLM 方法研究；具体投稿范围与日期以目标届次官方 CFP 为准。",
-      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证"
+      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
+      "fitSource": "https://iccv.thecvf.com/Conferences/2027/Dates",
+      "fitCheckedAt": "2026-12-15"
     },
     "cac": {
       "name": "CAC 2026",
@@ -371,8 +385,8 @@
       "fitBasis": "站内编辑匹配建议，非官方等级或录用保证"
     },
     "cdc": {
-      "name": "CDC 2026",
-      "full": "IEEE Conference on Decision and Control（第 65 届）",
+      "name": "CDC",
+      "full": "IEEE Conference on Decision and Control",
       "org": "IEEE CSS",
       "field": "control",
       "color": "#14304d",
@@ -396,7 +410,9 @@
         "industrial"
       ],
       "submissionFit": "控制理论、多智能体协同与稳定性；优先考虑有控制理论或系统贡献的工作。",
-      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证"
+      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
+      "fitSource": "https://cdc2027.ieeecss.org/authors/call-for-papers",
+      "fitCheckedAt": "2026-12-15"
     },
     "acc": {
       "name": "ACC 2027",
@@ -458,7 +474,7 @@
       "fitBasis": "站内编辑匹配建议，非官方等级或录用保证"
     },
     "iros": {
-      "name": "IROS 2026",
+      "name": "IROS",
       "full": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
       "org": "IEEE / RSJ",
       "field": "control",
@@ -485,7 +501,9 @@
         "industrial"
       ],
       "submissionFit": "机器人、具身 Agent 和人机交互；需要机器人贡献。",
-      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证"
+      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
+      "fitSource": "https://www.ieee-ras.org/event/2027-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-70525/",
+      "fitCheckedAt": "2026-12-15"
     },
     "ecc": {
       "name": "ECC 2027",
@@ -538,8 +556,10 @@
         "agent",
         "llm"
       ],
-      "submissionFit": "适合 Agent / LLM 方法研究；具体投稿范围与日期以目标届次官方 CFP 为准。",
-      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证"
+      "submissionFit": "适合推理、规划、多智能体与知识表示。主轨全文、附录和作者信息同日截止。",
+      "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
+      "fitSource": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+      "fitCheckedAt": "2026-12-15"
     },
     "icse": {
       "name": "ICSE 2027",
@@ -589,8 +609,8 @@
       },
       "classificationSource": "https://www.ccf.org.cn/Academic_Evaluation/",
       "submissionFit": "Web Agent、检索增强 AI 与 Web 基础设施；必须提出明确的 Web 研究问题，单纯调用 Web API 不足以匹配。",
-      "fitSource": "https://www2027.thewebconf.org/research-track-papers/",
-      "fitCheckedAt": "2026-10-11",
+      "fitSource": "https://www2027.thewebconf.org/important-dates/",
+      "fitCheckedAt": "2026-12-15",
       "priorityTopics": [
         "agent",
         "llm"
@@ -713,7 +733,7 @@
       "classificationSource": "https://www.ccf.org.cn/Academic_Evaluation/",
       "submissionFit": "检索 Agent 和生成式信息访问是本届独立主题；适合带有信息检索贡献的 RAG、搜索与多步工具调用。",
       "fitSource": "https://sigir2027.org/pages/submit-full.html",
-      "fitCheckedAt": "2026-10-11",
+      "fitCheckedAt": "2026-12-15",
       "priorityTopics": [
         "agent",
         "llm"
@@ -743,8 +763,8 @@
       },
       "classificationSource": "https://www.ccf.org.cn/Academic_Evaluation/",
       "submissionFit": "适合 Agent / LLM 方法研究；具体投稿范围与日期以目标届次官方 CFP 为准。",
-      "fitSource": "https://aclrollingreview.org/dates",
-      "fitCheckedAt": "2026-10-11",
+      "fitSource": "https://2027.naacl.org/",
+      "fitCheckedAt": "2026-12-15",
       "priorityTopics": [
         "agent",
         "llm"
@@ -774,8 +794,8 @@
       },
       "classificationSource": "https://www.ccf.org.cn/Academic_Evaluation/",
       "submissionFit": "适合 Agent / LLM 方法研究；具体投稿范围与日期以目标届次官方 CFP 为准。",
-      "fitSource": "https://aclrollingreview.org/dates",
-      "fitCheckedAt": "2026-10-11",
+      "fitSource": "https://2027.coling-iccl.org/",
+      "fitCheckedAt": "2026-12-15",
       "priorityTopics": [
         "agent",
         "llm"
@@ -874,8 +894,8 @@
       ],
       "submissionFit": "自主 Agent 与多智能体；协同、规划、学习与交互，主会本轮全文截止已过。",
       "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
-      "fitSource": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/call-for-main-track/",
-      "fitCheckedAt": "2026-10-11"
+      "fitSource": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/",
+      "fitCheckedAt": "2026-12-15"
     },
     "facct": {
       "name": "FAccT 2027",
@@ -1004,7 +1024,7 @@
       "fitCheckedAt": "2026-10-11"
     },
     "rlc": {
-      "name": "RLC / 下一届观察",
+      "name": "RLC 2027",
       "full": "Reinforcement Learning Conference",
       "org": "见官方来源",
       "field": "ai",
@@ -1017,8 +1037,8 @@
         "founded": "—",
         "org": "见官方来源",
         "freq": "具体届次见官网",
-        "intro": "强化学习与决策；Agent 策略学习、LLM RL 与控制方法交叉，下一届日期需独立核验。",
-        "url": "https://rl-conference.cc/"
+        "intro": "RLC 2027 通过 RLJ 滚动评审接收论文。5 月 1 日前获录用的论文可在大会展示。",
+        "url": "https://rl-conference.cc/2027/"
       },
       "hist": {
         "text": "研究社区入口；未核验的历届统计不填入。",
@@ -1030,10 +1050,10 @@
         "llm",
         "industrial"
       ],
-      "submissionFit": "强化学习与决策；Agent 策略学习、LLM RL 与控制方法交叉，下一届日期需独立核验。",
+      "submissionFit": "RLC 2027 通过 RLJ 滚动评审接收论文。5 月 1 日前获录用的论文可在大会展示。",
       "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
-      "fitSource": "https://rl-conference.cc/",
-      "fitCheckedAt": "2026-10-11"
+      "fitSource": "https://rl-conference.cc/2027/",
+      "fitCheckedAt": "2026-12-15"
     },
     "case": {
       "name": "CASE 2027",
@@ -1064,11 +1084,11 @@
       ],
       "submissionFit": "工业自动化与智能制造；工业 Agent、生产调度与控制系统，需要自动化问题和系统验证。",
       "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
-      "fitSource": "https://www.ieee-ras.org/conferences-workshops/fully-sponsored/case/",
-      "fitCheckedAt": "2026-10-11"
+      "fitSource": "https://2027.ieeecase.org/key-dates/",
+      "fitCheckedAt": "2026-12-15"
     },
     "sigmod": {
-      "name": "SIGMOD / 2027 观察",
+      "name": "SIGMOD 2027",
       "full": "ACM SIGMOD International Conference on Management of Data",
       "org": "见官方来源",
       "field": "ai",
@@ -1095,12 +1115,12 @@
       ],
       "submissionFit": "数据库与数据系统；数据 Agent、LLM 数据管理、向量检索与执行系统贡献。",
       "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
-      "fitSource": "https://2027.sigmod.org/",
-      "fitCheckedAt": "2026-10-11"
+      "fitSource": "https://2027.sigmod.org/calls_papers_important_dates.shtml",
+      "fitCheckedAt": "2026-12-15"
     },
     "vldb": {
-      "name": "VLDB / PVLDB",
-      "full": "International Conference on Very Large Data Bases",
+      "name": "VLDB 2027",
+      "full": "International Conference on Very Large Data Bases / PVLDB Vol. 20",
       "org": "见官方来源",
       "field": "ai",
       "color": "#2e5e8a",
@@ -1112,8 +1132,8 @@
         "founded": "—",
         "org": "见官方来源",
         "freq": "具体届次见官网",
-        "intro": "数据库与数据工程；PVLDB 投稿规则、轮次与会议展示资格需按当前卷独立核验。",
-        "url": "https://www.vldb.org/"
+        "intro": "适合数据库、数据管理与查询系统研究。PVLDB 第 20 卷按月收稿，先交摘要，再交全文。",
+        "url": "https://www.vldb.org/2027/important-dates.html"
       },
       "hist": {
         "text": "研究社区入口；未核验的历届统计不填入。",
@@ -1124,10 +1144,10 @@
         "agent",
         "llm"
       ],
-      "submissionFit": "数据库与数据工程；PVLDB 投稿规则、轮次与会议展示资格需按当前卷独立核验。",
+      "submissionFit": "适合数据库、数据管理与查询系统研究。PVLDB 第 20 卷按月收稿，先交摘要，再交全文。",
       "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
-      "fitSource": "https://www.vldb.org/",
-      "fitCheckedAt": "2026-10-11"
+      "fitSource": "https://www.vldb.org/2027/submission-guidelines.html",
+      "fitCheckedAt": "2026-12-15"
     },
     "chi": {
       "name": "CHI 2027",
@@ -1158,8 +1178,8 @@
       ],
       "submissionFit": "人机协作与交互；人类监督 Agent、可用性与信任，不能只提交模型性能实验。",
       "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
-      "fitSource": "https://chi2027.acm.org/",
-      "fitCheckedAt": "2026-10-11"
+      "fitSource": "https://chi2027.acm.org/authors/papers/",
+      "fitCheckedAt": "2026-12-15"
     },
     "iecon": {
       "name": "IECON / 届次观察",
@@ -1194,7 +1214,7 @@
       "fitCheckedAt": "2026-10-11"
     },
     "isie": {
-      "name": "ISIE / 届次观察",
+      "name": "ISIE 2027",
       "full": "IEEE International Symposium on Industrial Electronics",
       "org": "见官方来源",
       "field": "control",
@@ -1222,11 +1242,11 @@
       ],
       "submissionFit": "工业电子系统；控制、机器人和智能工业应用，工业系统验证优先。",
       "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
-      "fitSource": "https://confcomm.ieee-ies.org/home/welcome",
-      "fitCheckedAt": "2026-10-11"
+      "fitSource": "https://isie2027.ieee-ies.org/important-dates/",
+      "fitCheckedAt": "2026-12-15"
     },
     "icit": {
-      "name": "ICIT / 届次观察",
+      "name": "ICIT 2027",
       "full": "IEEE International Conference on Industrial Technology",
       "org": "见官方来源",
       "field": "control",
@@ -1254,11 +1274,11 @@
       ],
       "submissionFit": "工业技术与智能系统；工业自动化、工业通信及控制应用。",
       "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
-      "fitSource": "https://confcomm.ieee-ies.org/home/welcome",
-      "fitCheckedAt": "2026-10-11"
+      "fitSource": "https://icit2027.ieee-ies.org/for_authors/",
+      "fitCheckedAt": "2026-12-15"
     },
     "indin": {
-      "name": "INDIN / 届次观察",
+      "name": "INDIN 2027",
       "full": "IEEE International Conference on Industrial Informatics",
       "org": "见官方来源",
       "field": "control",
@@ -1286,11 +1306,11 @@
       ],
       "submissionFit": "工业信息学与工业 Agent；分布式工业系统、工业信息处理与人机协同。",
       "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
-      "fitSource": "https://confcomm.ieee-ies.org/home/welcome",
-      "fitCheckedAt": "2026-10-11"
+      "fitSource": "https://indin2027.ieee-ies.org/for_authors/",
+      "fitCheckedAt": "2026-12-15"
     },
     "etfa": {
-      "name": "ETFA / 届次观察",
+      "name": "ETFA 2027",
       "full": "IEEE International Conference on Emerging Technologies and Factory Automation",
       "org": "见官方来源",
       "field": "control",
@@ -1318,11 +1338,11 @@
       ],
       "submissionFit": "工厂自动化与新技术；工业 Agent、实时系统、工业 CPS 与可信自动化。",
       "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
-      "fitSource": "https://confcomm.ieee-ies.org/home/welcome",
-      "fitCheckedAt": "2026-10-11"
+      "fitSource": "https://etfa2027.ieee-ies.org/",
+      "fitCheckedAt": "2026-12-15"
     },
     "icps": {
-      "name": "ICPS / 届次观察",
+      "name": "ICPS 2027",
       "full": "IEEE International Conference on Industrial Cyber-Physical Systems",
       "org": "见官方来源",
       "field": "control",
@@ -1350,13 +1370,13 @@
       ],
       "submissionFit": "工业信息物理系统；计算与物理闭环、工业 AI、协同优化和安全可靠性。",
       "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
-      "fitSource": "https://confcomm.ieee-ies.org/home/welcome",
-      "fitCheckedAt": "2026-10-11"
+      "fitSource": "https://icps2027.ieee-ies.org/for_authors/",
+      "fitCheckedAt": "2026-12-15"
     },
     "ccc": {
-      "name": "CCC / 下一届观察",
-      "full": "Chinese Control Conference",
-      "org": "见官方来源",
+      "name": "CCC 2027",
+      "full": "第 46 届中国控制会议 · Chinese Control Conference",
+      "org": "TCCT / CAA / SESC",
       "field": "control",
       "color": "#3d7a52",
       "tag": {
@@ -1365,10 +1385,10 @@
       },
       "about": {
         "founded": "—",
-        "org": "见官方来源",
-        "freq": "具体届次见官网",
-        "intro": "控制理论与工业系统；下一届 CFP 与时间未核验，不使用往届月份外推。",
-        "url": "https://tcct.amss.ac.cn/"
+        "org": "TCCT / CAA / SESC",
+        "freq": "每年一届",
+        "intro": "适合控制理论、系统辨识、智能控制与工业应用。会议接受中文和英文论文。",
+        "url": "https://ccc2027.meeting666.com/"
       },
       "hist": {
         "text": "研究社区入口；未核验的历届统计不填入。",
@@ -1380,10 +1400,10 @@
         "llm",
         "industrial"
       ],
-      "submissionFit": "控制理论与工业系统；下一届 CFP 与时间未核验，不使用往届月份外推。",
+      "submissionFit": "适合控制理论、系统辨识、智能控制与工业应用。会议接受中文和英文论文。",
       "fitBasis": "站内编辑匹配建议，非官方等级或录用保证",
-      "fitSource": "https://tcct.amss.ac.cn/",
-      "fitCheckedAt": "2026-10-11"
+      "fitSource": "https://ccc2027.meeting666.com/",
+      "fitCheckedAt": "2026-12-15"
     },
     "ifac": {
       "name": "IFAC World Congress / 下一届观察",
@@ -1451,9 +1471,9 @@
       "t": "abs",
       "d": "2026-07-21",
       "label": "Main Track 摘要截稿",
-      "url": "https://aaai.org/conference/aaai/aaai-27/",
+      "url": "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/",
       "note": "AoE（UTC-12）",
-      "checkedAt": "2026-10-10"
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "kdd",
@@ -1469,9 +1489,9 @@
       "t": "sub",
       "d": "2026-07-28",
       "label": "Main Track 全文截稿",
-      "url": "https://aaai.org/conference/aaai/aaai-27/",
+      "url": "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/",
       "note": "AoE（UTC-12）",
-      "checkedAt": "2026-10-10"
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "cac",
@@ -1483,19 +1503,20 @@
       "checkedAt": "2026-09-01"
     },
     {
+      "s": "chi",
+      "t": "sub",
+      "d": "2026-09-10",
+      "label": "论文全文截止",
+      "url": "https://chi2027.acm.org/authors/papers/",
+      "note": "含视频及补充材料。",
+      "checkedAt": "2026-12-15"
+    },
+    {
       "s": "acc",
       "t": "sub",
       "d": "2026-09-11",
       "label": "ACC + L-CSS 联合投稿截稿",
       "url": "https://acc2027.a2c2.org/important-dates/",
-      "checkedAt": "2026-09-01"
-    },
-    {
-      "s": "cac",
-      "t": "cam",
-      "d": "2026-09-15",
-      "label": "终稿截止",
-      "url": "https://cac.caa.org.cn/",
       "checkedAt": "2026-09-01"
     },
     {
@@ -1508,11 +1529,11 @@
       "checkedAt": "2026-09-01"
     },
     {
-      "s": "cdc",
+      "s": "cac",
       "t": "cam",
-      "d": "2026-09-18",
+      "d": "2026-09-15",
       "label": "终稿截止",
-      "url": "https://cdc2026.ieeecss.org/",
+      "url": "https://cac.caa.org.cn/",
       "checkedAt": "2026-09-01"
     },
     {
@@ -1523,6 +1544,14 @@
       "note": "AoE（UTC-12）",
       "url": "https://iclr.cc/Conferences/2027/CallForPapers",
       "checkedAt": "2026-10-10"
+    },
+    {
+      "s": "cdc",
+      "t": "cam",
+      "d": "2026-09-18",
+      "label": "2026 · 终稿截止",
+      "url": "https://cdc2026.ieeecss.org/",
+      "checkedAt": "2026-09-01"
     },
     {
       "s": "satml",
@@ -1546,9 +1575,9 @@
       "t": "noti",
       "d": "2026-09-24",
       "label": "Phase 1 拒稿通知",
-      "note": "反馈期 10-19 至 10-25",
-      "url": "https://aaai.org/conference/aaai/aaai-27/",
-      "checkedAt": "2026-10-10"
+      "note": "反馈期 10-24 至 10-31（官方更新；原 10-19 至 10-25）",
+      "url": "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "neurips",
@@ -1581,7 +1610,7 @@
       "t": "conf",
       "d": "2026-09-27",
       "e": "2026-10-01",
-      "label": "会议举办",
+      "label": "2026 · 会议举办",
       "note": "美国匹兹堡",
       "url": "https://2026.ieee-iros.org/",
       "checkedAt": "2026-09-01"
@@ -1614,6 +1643,15 @@
       "checkedAt": "2026-10-11"
     },
     {
+      "s": "aistats",
+      "t": "sub",
+      "d": "2026-10-06",
+      "label": "全文截止",
+      "url": "https://aistats.org/aistats2027/dates.html",
+      "note": "AoE",
+      "checkedAt": "2026-10-11"
+    },
+    {
       "s": "colm",
       "t": "conf",
       "d": "2026-10-06",
@@ -1622,15 +1660,6 @@
       "note": "美国旧金山",
       "url": "https://colmweb.org/",
       "checkedAt": "2026-09-01"
-    },
-    {
-      "s": "aistats",
-      "t": "sub",
-      "d": "2026-10-06",
-      "label": "全文截止",
-      "url": "https://aistats.org/aistats2027/dates.html",
-      "note": "AoE",
-      "checkedAt": "2026-10-11"
     },
     {
       "s": "aamas",
@@ -1642,13 +1671,22 @@
       "checkedAt": "2026-10-11"
     },
     {
+      "s": "sigmod",
+      "t": "abs",
+      "d": "2026-10-10",
+      "label": "研究轨第 4 轮摘要与利益冲突声明",
+      "url": "https://2027.sigmod.org/calls_papers_important_dates.shtml",
+      "note": "23:59 AoE",
+      "checkedAt": "2026-12-15"
+    },
+    {
       "s": "arr",
       "t": "sub",
       "d": "2026-10-12",
       "label": "ARR 2026 年 10 月周期截稿",
-      "note": "AoE；本周期承诺对象为 NAACL / COLING 2027",
+      "note": "2026 年 10 月周期，面向 NAACL / COLING。2027 年 1 月周期见 ACL 2027。",
       "url": "https://aclrollingreview.org/dates",
-      "checkedAt": "2026-09-01"
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "naacl",
@@ -1675,6 +1713,16 @@
       "label": "Workshop / Tutorial 提案截稿",
       "url": "https://acc2027.a2c2.org/important-dates/",
       "checkedAt": "2026-09-01"
+    },
+    {
+      "s": "sigmod",
+      "t": "sub",
+      "d": "2026-10-17",
+      "label": "研究轨第 4 轮全文截止",
+      "url": "https://2027.sigmod.org/calls_papers_important_dates.shtml",
+      "note": "23:59 AoE",
+      "checkedAt": "2026-12-15",
+      "abstractDate": "2026-10-10"
     },
     {
       "s": "www",
@@ -1723,14 +1771,13 @@
       "checkedAt": "2026-10-11"
     },
     {
-      "s": "cac",
-      "t": "conf",
-      "d": "2026-10-30",
-      "e": "2026-11-01",
-      "label": "会议举办",
-      "note": "北京 · 首都国际会展中心（新国展二期）",
-      "url": "https://cac.caa.org.cn/",
-      "checkedAt": "2026-09-01"
+      "s": "icit",
+      "t": "sub",
+      "d": "2026-10-27",
+      "label": "常规论文截止（延期）",
+      "url": "https://icit2027.ieee-ies.org/for_authors/",
+      "note": "官网标为最终截止日。",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "mlsys",
@@ -1740,6 +1787,16 @@
       "url": "https://mlsys.org/Conferences/2027/CallForResearchPapers",
       "note": "20:00 UTC（北京时间 10 月 31 日 04:00）；不是 AoE",
       "checkedAt": "2026-10-11"
+    },
+    {
+      "s": "cac",
+      "t": "conf",
+      "d": "2026-10-30",
+      "e": "2026-11-01",
+      "label": "会议举办",
+      "note": "北京 · 首都国际会展中心（新国展二期）",
+      "url": "https://cac.caa.org.cn/",
+      "checkedAt": "2026-09-01"
     },
     {
       "s": "ecc",
@@ -1812,15 +1869,6 @@
       "checkedAt": "2026-10-10"
     },
     {
-      "s": "icse",
-      "t": "cam",
-      "d": "2026-11-17",
-      "label": "大修稿截止",
-      "url": "https://conf.researchr.org/track/icse-2027/icse-2027-research-track",
-      "note": "AoE（UTC-12）",
-      "checkedAt": "2026-10-10"
-    },
-    {
       "s": "sp",
       "t": "sub",
       "d": "2026-11-17",
@@ -1828,6 +1876,15 @@
       "url": "https://sp2027.ieee-security.org/cfpapers.html",
       "note": "23:59:59 AoE（UTC-12）",
       "checkedAt": "2026-10-11"
+    },
+    {
+      "s": "icse",
+      "t": "cam",
+      "d": "2026-11-17",
+      "label": "大修稿截止",
+      "url": "https://conf.researchr.org/track/icse-2027/icse-2027-research-track",
+      "note": "AoE（UTC-12）",
+      "checkedAt": "2026-10-10"
     },
     {
       "s": "cvpr",
@@ -1852,8 +1909,8 @@
       "t": "noti",
       "d": "2026-11-30",
       "label": "最终录用通知",
-      "url": "https://aaai.org/conference/aaai/aaai-27/",
-      "checkedAt": "2026-10-10"
+      "url": "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "osdi",
@@ -1897,19 +1954,46 @@
       "t": "cam",
       "d": "2026-12-14",
       "label": "Main Track 终稿截止",
-      "url": "https://aaai.org/conference/aaai/aaai-27/",
+      "url": "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/",
       "note": "AoE（UTC-12）",
-      "checkedAt": "2026-10-10"
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "ccc",
+      "t": "sub",
+      "d": "2026-12-15",
+      "label": "论文初稿截止",
+      "url": "https://ccc2027.meeting666.com/",
+      "note": "官网未注明截止时刻，请以投稿系统为准。",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "cdc",
       "t": "conf",
       "d": "2026-12-15",
       "e": "2026-12-18",
-      "label": "会议举办",
+      "label": "2026 · 会议举办",
       "note": "美国夏威夷檀香山，Workshops 12-14",
       "url": "https://cdc2026.ieeecss.org/",
       "checkedAt": "2026-09-01"
+    },
+    {
+      "s": "www",
+      "t": "noti",
+      "d": "2026-12-15",
+      "label": "研究轨第一阶段结果",
+      "url": "https://www2027.thewebconf.org/important-dates/",
+      "note": "作者答辩期为 12 月 15–20 日，按 AoE 计。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "icit",
+      "t": "noti",
+      "d": "2026-12-15",
+      "label": "录用通知",
+      "url": "https://icit2027.ieee-ies.org/for_authors/",
+      "note": "",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "iclr",
@@ -1917,8 +2001,17 @@
       "d": "2026-12-16",
       "label": "终审决定",
       "note": "评审 11-05 放出，讨论期 11-05 至 11-18",
-      "url": "https://iclr.cc/Conferences/2027/CallForPapers",
-      "checkedAt": "2026-10-10"
+      "url": "https://iclr.cc/Conferences/2027/Dates",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "chi",
+      "t": "noti",
+      "d": "2026-12-17",
+      "label": "论文最终通知",
+      "url": "https://chi2027.acm.org/authors/papers/",
+      "note": "",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "icse",
@@ -1930,49 +2023,218 @@
       "checkedAt": "2026-10-10"
     },
     {
+      "s": "aamas",
+      "t": "noti",
+      "d": "2026-12-21",
+      "label": "主轨录用通知",
+      "url": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
       "s": "naacl",
       "t": "commit",
       "d": "2026-12-23",
-      "label": "Commitment 承诺截止（非终稿）",
-      "url": "https://aclrollingreview.org/dates",
-      "note": "已有 ARR 评审后选择会议；不是新论文投稿",
-      "checkedAt": "2026-10-11"
+      "label": "ARR 评审后承诺截止",
+      "url": "https://2027.naacl.org/",
+      "note": "23:59 AoE。仅限已有合格评审的论文。",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "coling",
       "t": "commit",
       "d": "2026-12-23",
-      "label": "Commitment 承诺截止（非终稿）",
-      "url": "https://aclrollingreview.org/dates",
-      "note": "已有 ARR 评审后选择会议；不是新论文投稿",
-      "checkedAt": "2026-10-11"
+      "label": "ARR 评审后承诺截止",
+      "url": "https://2027.coling-iccl.org/",
+      "note": "23:59 AoE。仅限已有合格评审的论文。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "vldb",
+      "t": "abs",
+      "d": "2026-12-25",
+      "label": "PVLDB 1 月轮摘要截止",
+      "url": "https://www.vldb.org/2027/important-dates.html",
+      "note": "美国太平洋时间 17:00 PT。",
+      "checkedAt": "2026-12-15",
+      "deadlineAt": "2026-12-25T17:00:00-08:00"
+    },
+    {
+      "s": "vldb",
+      "t": "sub",
+      "d": "2027-01-01",
+      "label": "PVLDB 1 月轮全文截止",
+      "url": "https://www.vldb.org/2027/important-dates.html",
+      "note": "美国太平洋时间 17:00 PT，上月 25 日须交摘要。",
+      "checkedAt": "2026-12-15",
+      "abstractDate": "2026-12-25",
+      "deadlineAt": "2027-01-01T17:00:00-08:00"
     },
     {
       "s": "ijcai",
       "t": "abs",
       "d": "2027-01-04",
       "label": "摘要截稿",
-      "url": "https://2027.ijcai.org/",
-      "note": "AoE（UTC-12）",
-      "checkedAt": "2026-10-10"
+      "url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+      "note": "23:59 AoE。全文投稿须先交摘要。",
+      "checkedAt": "2026-12-15",
+      "deadlineAt": "2027-01-04T23:59:59-12:00"
+    },
+    {
+      "s": "acl",
+      "t": "sub",
+      "d": "2027-01-04",
+      "label": "ARR 1 月周期全文截止",
+      "note": "23:59 AoE。新稿通过 ARR 提交，3 月 15 日前承诺到 ACL。",
+      "url": "https://2027.aclweb.org/",
+      "checkedAt": "2026-12-15",
+      "via": "arr",
+      "deadlineAt": "2027-01-04T23:59:59-12:00"
     },
     {
       "s": "www",
       "t": "noti",
       "d": "2027-01-04",
       "label": "录用通知",
-      "url": "https://www2027.thewebconf.org/research-track-papers/",
+      "url": "https://www2027.thewebconf.org/important-dates/",
       "note": "AoE（UTC-12）",
-      "checkedAt": "2026-10-11"
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "ijcai",
       "t": "sub",
       "d": "2027-01-11",
-      "label": "全文截稿",
-      "url": "https://2027.ijcai.org/",
-      "note": "AoE（UTC-12）",
-      "checkedAt": "2026-10-10"
+      "label": "主轨全文（含附录）和作者信息",
+      "url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+      "note": "23:59 AoE。摘要截止日为 01-04。",
+      "checkedAt": "2026-12-15",
+      "deadlineAt": "2027-01-11T23:59:59-12:00",
+      "abstractDate": "2027-01-04"
+    },
+    {
+      "s": "sigmod",
+      "t": "prop",
+      "d": "2027-01-11",
+      "label": "系统演示提案截止",
+      "url": "https://2027.sigmod.org/calls_papers_important_dates.shtml",
+      "note": "23:59 AoE。Demonstration Track 单独征集。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "icps",
+      "t": "sub",
+      "d": "2027-01-12",
+      "label": "常规论文全文截止",
+      "url": "https://icps2027.ieee-ies.org/for_authors/",
+      "note": "官网未注明截止时刻，请以投稿系统为准。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "indin",
+      "t": "sub",
+      "d": "2027-01-12",
+      "label": "常规论文全文截止",
+      "url": "https://indin2027.ieee-ies.org/for_authors/",
+      "note": "官网未注明截止时刻，请以投稿系统为准。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "icml",
+      "t": "abs",
+      "d": "2027-01-14",
+      "label": "摘要截稿",
+      "note": "23:59 AoE。全文投稿须先交摘要。",
+      "url": "https://icml.cc/Conferences/2027/Dates",
+      "checkedAt": "2026-12-15",
+      "deadlineAt": "2027-01-14T23:59:59-12:00"
+    },
+    {
+      "s": "sigir",
+      "t": "abs",
+      "d": "2027-01-14",
+      "label": "Full Paper 摘要截稿",
+      "note": "23:59 AoE。全文投稿须先交摘要。",
+      "url": "https://sigir2027.org/pages/submit-full.html",
+      "checkedAt": "2026-12-15",
+      "deadlineAt": "2027-01-14T23:59:59-12:00"
+    },
+    {
+      "s": "chi",
+      "t": "cam",
+      "d": "2027-01-14",
+      "label": "TAPS 源文件截止",
+      "url": "https://chi2027.acm.org/authors/papers/",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "case",
+      "t": "prop",
+      "d": "2027-01-15",
+      "label": "专题提案截止",
+      "url": "https://2027.ieeecase.org/key-dates/",
+      "note": "论文另于 3 月 1 日截止。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "kdd",
+      "t": "abs",
+      "d": "2027-01-18",
+      "label": "研究轨第二轮摘要截止",
+      "note": "23:59 AoE。全文投稿须先交摘要。",
+      "url": "https://kdd2027.kdd.org/research-track-call-for-papers/",
+      "checkedAt": "2026-12-15",
+      "deadlineAt": "2027-01-18T23:59:59-12:00"
+    },
+    {
+      "s": "icit",
+      "t": "cam",
+      "d": "2027-01-18",
+      "label": "终稿与作者注册截止",
+      "url": "https://icit2027.ieee-ies.org/for_authors/",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "sigmod",
+      "t": "noti",
+      "d": "2027-01-19",
+      "label": "研究轨第 4 轮初审结果",
+      "url": "https://2027.sigmod.org/calls_papers_important_dates.shtml",
+      "note": "录用、拒稿或修订。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "sigir",
+      "t": "sub",
+      "d": "2027-01-21",
+      "label": "长文全文截止",
+      "note": "23:59 AoE。摘要截止日为 01-14。",
+      "url": "https://sigir2027.org/pages/submit-full.html",
+      "checkedAt": "2026-12-15",
+      "deadlineAt": "2027-01-21T23:59:59-12:00",
+      "abstractDate": "2027-01-14"
+    },
+    {
+      "s": "icml",
+      "t": "sub",
+      "d": "2027-01-22",
+      "label": "主会全文截止",
+      "note": "23:59 AoE。摘要截止日为 01-14。",
+      "url": "https://icml.cc/Conferences/2027/Dates",
+      "checkedAt": "2026-12-15",
+      "deadlineAt": "2027-01-22T23:59:59-12:00",
+      "abstractDate": "2027-01-14"
+    },
+    {
+      "s": "isie",
+      "t": "sub",
+      "d": "2027-01-22",
+      "label": "常规与专题论文截止（延期）",
+      "url": "https://isie2027.ieee-ies.org/important-dates/",
+      "note": "巴黎时间 23:59 CET。原截止日为 12 月 15 日。",
+      "checkedAt": "2026-12-15",
+      "deadlineAt": "2027-01-22T23:59:59+01:00"
     },
     {
       "s": "acc",
@@ -1983,13 +2245,34 @@
       "checkedAt": "2026-09-01"
     },
     {
+      "s": "kdd",
+      "t": "sub",
+      "d": "2027-01-25",
+      "label": "研究轨第二轮全文截止",
+      "note": "23:59 AoE。摘要截止日为 01-18。",
+      "url": "https://kdd2027.kdd.org/research-track-call-for-papers/",
+      "checkedAt": "2026-12-15",
+      "deadlineAt": "2027-01-25T23:59:59-12:00",
+      "abstractDate": "2027-01-18"
+    },
+    {
+      "s": "vldb",
+      "t": "abs",
+      "d": "2027-01-25",
+      "label": "PVLDB 2 月轮摘要截止",
+      "url": "https://www.vldb.org/2027/important-dates.html",
+      "note": "美国太平洋时间 17:00 PT。",
+      "checkedAt": "2026-12-15",
+      "deadlineAt": "2027-01-25T17:00:00-08:00"
+    },
+    {
       "s": "cvpr",
       "t": "noti",
       "d": "2027-01-25",
       "label": "评审意见发布",
       "url": "https://cvpr.thecvf.com/Conferences/2027/Dates",
-      "note": "AoE（UTC-12）",
-      "checkedAt": "2026-10-10"
+      "note": "作者答辩期为 1 月 25 日至 2 月 1 日",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "icse",
@@ -1999,6 +2282,24 @@
       "url": "https://conf.researchr.org/track/icse-2027/icse-2027-research-track",
       "note": "AoE（UTC-12）",
       "checkedAt": "2026-10-10"
+    },
+    {
+      "s": "aamas",
+      "t": "cam",
+      "d": "2027-01-25",
+      "label": "主轨终稿截止",
+      "url": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "ecc",
+      "t": "abs",
+      "d": "2027-01-31",
+      "label": "工业摘要（不进论文集）",
+      "url": "https://ecc27.euca-ecc.org/call-for-papers/",
+      "note": "工业摘要需至少一位作者有工业界单位；不能当正式论文投稿",
+      "checkedAt": "2026-10-11"
     },
     {
       "s": "icra",
@@ -2013,9 +2314,9 @@
       "t": "cam",
       "d": "2027-01-31",
       "label": "终稿截止",
-      "url": "https://www2027.thewebconf.org/research-track-papers/",
+      "url": "https://www2027.thewebconf.org/important-dates/",
       "note": "AoE（UTC-12）",
-      "checkedAt": "2026-10-11"
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "ecc",
@@ -2027,13 +2328,15 @@
       "checkedAt": "2026-10-11"
     },
     {
-      "s": "ecc",
-      "t": "abs",
-      "d": "2027-01-31",
-      "label": "Industry Abstract 截止（不进论文集）",
-      "url": "https://ecc27.euca-ecc.org/call-for-papers/",
-      "note": "工业摘要需至少一位作者有工业界单位；不能当正式论文投稿",
-      "checkedAt": "2026-10-11"
+      "s": "vldb",
+      "t": "sub",
+      "d": "2027-02-01",
+      "label": "PVLDB 2 月轮全文截止",
+      "url": "https://www.vldb.org/2027/important-dates.html",
+      "note": "美国太平洋时间 17:00 PT，上月 25 日须交摘要。",
+      "checkedAt": "2026-12-15",
+      "abstractDate": "2027-01-25",
+      "deadlineAt": "2027-02-01T17:00:00-08:00"
     },
     {
       "s": "icde",
@@ -2045,14 +2348,105 @@
       "checkedAt": "2026-10-11"
     },
     {
+      "s": "naacl",
+      "t": "noti",
+      "d": "2027-02-10",
+      "label": "主会录用通知",
+      "url": "https://2027.naacl.org/",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "coling",
+      "t": "noti",
+      "d": "2027-02-10",
+      "label": "主会录用通知",
+      "url": "https://2027.coling-iccl.org/",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
       "s": "aaai",
       "t": "conf",
       "d": "2027-02-16",
       "e": "2027-02-23",
       "label": "会议举办",
       "note": "加拿大蒙特利尔",
-      "url": "https://aaai.org/conference/aaai/aaai-27/",
-      "checkedAt": "2026-10-10"
+      "url": "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "icps",
+      "t": "noti",
+      "d": "2027-02-16",
+      "label": "常规论文录用通知",
+      "url": "https://icps2027.ieee-ies.org/for_authors/",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "icps",
+      "t": "wip",
+      "d": "2027-02-16",
+      "label": "在研论文截止",
+      "url": "https://icps2027.ieee-ies.org/for_authors/",
+      "note": "Work-in-Progress 独立类别，常规论文 1 月 12 日截止。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "indin",
+      "t": "noti",
+      "d": "2027-02-16",
+      "label": "常规论文录用通知",
+      "url": "https://indin2027.ieee-ies.org/for_authors/",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "indin",
+      "t": "wip",
+      "d": "2027-02-16",
+      "label": "在研论文截止",
+      "url": "https://indin2027.ieee-ies.org/for_authors/",
+      "note": "Work-in-Progress 独立类别，常规论文 1 月 12 日截止。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "chi",
+      "t": "cam",
+      "d": "2027-02-18",
+      "label": "出版就绪版截止",
+      "url": "https://chi2027.acm.org/authors/papers/",
+      "note": "上传 TAPS 批准的终稿至 PCS。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "sigmod",
+      "t": "revision",
+      "d": "2027-02-19",
+      "label": "研究轨第 4 轮受邀修订截止",
+      "url": "https://2027.sigmod.org/calls_papers_important_dates.shtml",
+      "note": "23:59 AoE",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "icml",
+      "t": "noti",
+      "d": "2027-02-23",
+      "label": "第一阶段拒稿通知",
+      "note": "两阶段评审",
+      "url": "https://icml.cc/Conferences/2027/Dates",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "vldb",
+      "t": "abs",
+      "d": "2027-02-25",
+      "label": "PVLDB 3 月轮摘要截止",
+      "url": "https://www.vldb.org/2027/important-dates.html",
+      "note": "美国太平洋时间 17:00 PT。",
+      "checkedAt": "2026-12-15",
+      "deadlineAt": "2027-02-25T17:00:00-08:00"
     },
     {
       "s": "cvpr",
@@ -2061,7 +2455,16 @@
       "label": "最终录用通知",
       "url": "https://cvpr.thecvf.com/Conferences/2027/Dates",
       "note": "AoE（UTC-12）",
-      "checkedAt": "2026-10-10"
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "ijcai",
+      "t": "noti",
+      "d": "2027-02-25",
+      "label": "主轨初筛拒稿通知",
+      "url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+      "note": "作者答辩期为 3 月 30 日至 4 月 2 日。",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "mlsys",
@@ -2071,6 +2474,62 @@
       "url": "https://mlsys.org/Conferences/2027/CallForResearchPapers",
       "note": "",
       "checkedAt": "2026-10-11"
+    },
+    {
+      "s": "iros",
+      "t": "sub",
+      "d": "2027-03-01",
+      "label": "2027 · 论文投稿截止",
+      "url": "https://www.ieee-ras.org/event/2027-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-70525/",
+      "note": "IEEE RAS 日历。官网未注明截止时刻，请以投稿系统为准。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "case",
+      "t": "sub",
+      "d": "2027-03-01",
+      "label": "常规与专题论文截止",
+      "url": "https://2027.ieeecase.org/key-dates/",
+      "note": "官网未注明截止时刻，请以投稿系统为准。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "vldb",
+      "t": "sub",
+      "d": "2027-03-01",
+      "label": "PVLDB 3 月轮全文截止",
+      "url": "https://www.vldb.org/2027/important-dates.html",
+      "note": "美国太平洋时间 17:00 PT，上月 25 日须交摘要。",
+      "checkedAt": "2026-12-15",
+      "abstractDate": "2027-02-25",
+      "deadlineAt": "2027-03-01T17:00:00-08:00"
+    },
+    {
+      "s": "icps",
+      "t": "cam",
+      "d": "2027-03-02",
+      "label": "终稿截止",
+      "url": "https://icps2027.ieee-ies.org/for_authors/",
+      "note": "官网未注明截止时刻，请以投稿系统为准。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "indin",
+      "t": "cam",
+      "d": "2027-03-02",
+      "label": "终稿截止",
+      "url": "https://indin2027.ieee-ies.org/for_authors/",
+      "note": "官网未注明截止时刻，请以投稿系统为准。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "naacl",
+      "t": "cam",
+      "d": "2027-03-03",
+      "label": "主会终稿截止",
+      "url": "https://2027.naacl.org/",
+      "note": "23:59 AoE",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "ecc",
@@ -2089,12 +2548,120 @@
       "checkedAt": "2026-09-01"
     },
     {
+      "s": "acl",
+      "t": "noti",
+      "d": "2027-03-09",
+      "label": "ARR 评审及元评审发布",
+      "url": "https://2027.aclweb.org/",
+      "note": "获得评审后再提交会议承诺。",
+      "checkedAt": "2026-12-15"
+    },
+    {
       "s": "acc",
       "t": "cam",
       "d": "2027-03-12",
       "label": "终稿截止",
       "url": "https://acc2027.a2c2.org/important-dates/",
       "checkedAt": "2026-09-01"
+    },
+    {
+      "s": "sigmod",
+      "t": "noti",
+      "d": "2027-03-12",
+      "label": "研究轨第 4 轮最终决定",
+      "url": "https://2027.sigmod.org/calls_papers_important_dates.shtml",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "acl",
+      "t": "commit",
+      "d": "2027-03-15",
+      "label": "ACL 2027 承诺截止（非终稿）",
+      "note": "已有 ARR 评审后选择 ACL 2027；不是新投稿",
+      "url": "https://2027.aclweb.org/",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "isie",
+      "t": "noti",
+      "d": "2027-03-15",
+      "label": "常规录用通知",
+      "url": "https://isie2027.ieee-ies.org/important-dates/",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "cdc",
+      "t": "sub",
+      "d": "2027-03-17",
+      "label": "2027 · L-CSS 与 CDC 联合投稿",
+      "url": "https://cdc2027.ieeecss.org/authors/call-for-papers",
+      "note": "联合通道，CDC 单独投稿另有截止日。官网未注明截止时刻，请以投稿系统为准。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "icit",
+      "t": "conf",
+      "d": "2027-03-17",
+      "e": "2027-03-19",
+      "label": "会议举办",
+      "url": "https://icit2027.ieee-ies.org/",
+      "note": "巴西弗洛里亚诺波利斯",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "cdc",
+      "t": "prop",
+      "d": "2027-03-24",
+      "label": "2027 · 邀请专题提案截止",
+      "url": "https://cdc2027.ieeecss.org/authors/call-for-papers",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "cdc",
+      "t": "sub",
+      "d": "2027-03-31",
+      "label": "2027 · CDC 单独投稿",
+      "url": "https://cdc2027.ieeecss.org/authors/call-for-papers",
+      "note": "1 月 8 日开放投稿。官网未注明截止时刻，请以投稿系统为准。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "isie",
+      "t": "wip",
+      "d": "2027-04-01",
+      "label": "在研论文截止",
+      "url": "https://isie2027.ieee-ies.org/important-dates/",
+      "note": "巴黎时间 23:59，Work-in-Progress 独立类别。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "sigir",
+      "t": "noti",
+      "d": "2027-04-05",
+      "label": "录用通知",
+      "url": "https://sigir2027.org/pages/submit-full.html",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "ccc",
+      "t": "noti",
+      "d": "2027-04-10",
+      "label": "录用通知最晚日期",
+      "url": "https://ccc2027.meeting666.com/",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "isie",
+      "t": "cam",
+      "d": "2027-04-15",
+      "label": "终稿与作者注册截止",
+      "url": "https://isie2027.ieee-ies.org/important-dates/",
+      "note": "巴黎时间 23:59",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "rss",
@@ -2110,9 +2677,9 @@
       "t": "noti",
       "d": "2027-04-21",
       "label": "录用通知",
-      "url": "https://2027.ijcai.org/",
+      "url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
       "note": "AoE（UTC-12）",
-      "checkedAt": "2026-10-10"
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "icse",
@@ -2130,19 +2697,138 @@
       "d": "2027-04-26",
       "e": "2027-04-30",
       "label": "会议举办",
-      "note": "美国加州（具体城市待公布）",
-      "url": "https://iclr.cc/",
-      "checkedAt": "2026-10-10"
+      "note": "美国加州，主会 4 月 26–28 日，Workshop 4 月 29–30 日",
+      "url": "https://iclr.cc/Conferences/2027/Dates",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "sigir",
+      "t": "cam",
+      "d": "2027-04-30",
+      "label": "Camera-ready 截止",
+      "url": "https://sigir2027.org/pages/submit-full.html",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "ccc",
+      "t": "cam",
+      "d": "2027-04-30",
+      "label": "终稿截止",
+      "url": "https://ccc2027.meeting666.com/",
+      "note": "官网未注明截止时刻，请以投稿系统为准。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "cdc",
+      "t": "prop",
+      "d": "2027-04-30",
+      "label": "2027 · 教程和 Workshop 提案截止",
+      "url": "https://cdc2027.ieeecss.org/authors/call-for-papers",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "icml",
+      "t": "noti",
+      "d": "2027-05-03",
+      "label": "录用通知",
+      "note": "两阶段评审",
+      "url": "https://icml.cc/Conferences/2027/Dates",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "kdd",
+      "t": "noti",
+      "d": "2027-05-03",
+      "label": "Cycle 2 录用通知",
+      "url": "https://kdd2027.kdd.org/research-track-call-for-papers/",
+      "checkedAt": "2026-12-15",
+      "note": "作者答辩期为 3 月 22 日至 4 月 4 日"
+    },
+    {
+      "s": "aamas",
+      "t": "conf",
+      "d": "2027-05-03",
+      "e": "2027-05-07",
+      "label": "会议举办",
+      "url": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/",
+      "note": "越南河内",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "acl",
+      "t": "noti",
+      "d": "2027-05-07",
+      "label": "录用通知",
+      "url": "https://2027.aclweb.org/",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "ijcai",
+      "t": "cam",
+      "d": "2027-05-07",
+      "label": "Camera-ready 截止",
+      "url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "coling",
+      "t": "conf",
+      "d": "2027-05-09",
+      "e": "2027-05-14",
+      "label": "会议举办",
+      "url": "https://2027.coling-iccl.org/",
+      "note": "中国澳门。线上会议另于 5 月 6–7 日举办。",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "www",
       "t": "conf",
       "d": "2027-05-10",
       "label": "会议举办",
-      "url": "https://www2027.thewebconf.org/research-track-papers/",
-      "note": "爱尔兰都柏林",
-      "checkedAt": "2026-10-11",
+      "url": "https://www2027.thewebconf.org/",
+      "note": "爱尔兰都柏林；Workshop/Tutorial 05-10 至 05-11，主会 05-12 至 05-14",
+      "checkedAt": "2026-12-15",
       "e": "2027-05-14"
+    },
+    {
+      "s": "icps",
+      "t": "conf",
+      "d": "2027-05-10",
+      "e": "2027-05-14",
+      "label": "会议举办",
+      "url": "https://icps2027.ieee-ies.org/",
+      "note": "葡萄牙里斯本，INDIN 与 ICPS 同地举行。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "indin",
+      "t": "conf",
+      "d": "2027-05-10",
+      "e": "2027-05-14",
+      "label": "会议举办",
+      "url": "https://indin2027.ieee-ies.org/",
+      "note": "葡萄牙里斯本，INDIN 与 ICPS 同地举行。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "chi",
+      "t": "conf",
+      "d": "2027-05-10",
+      "e": "2027-05-14",
+      "label": "会议举办",
+      "url": "https://chi2027.acm.org/",
+      "note": "美国匹兹堡",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "case",
+      "t": "noti",
+      "d": "2027-05-15",
+      "label": "论文录用通知",
+      "url": "https://2027.ieeecase.org/key-dates/",
+      "note": "",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "icde",
@@ -2155,6 +2841,24 @@
       "e": "2027-05-21"
     },
     {
+      "s": "kdd",
+      "t": "cam",
+      "d": "2027-05-17",
+      "label": "Cycle 2 终稿截止",
+      "url": "https://kdd2027.kdd.org/research-track-call-for-papers/",
+      "checkedAt": "2026-12-15",
+      "note": "23:59 AoE"
+    },
+    {
+      "s": "acl",
+      "t": "cam",
+      "d": "2027-05-21",
+      "label": "Camera-ready 截止",
+      "url": "https://2027.aclweb.org/",
+      "checkedAt": "2026-12-15",
+      "note": "23:59 AoE"
+    },
+    {
       "s": "icra",
       "t": "conf",
       "d": "2027-05-24",
@@ -2165,14 +2869,43 @@
       "checkedAt": "2026-09-01"
     },
     {
+      "s": "naacl",
+      "t": "conf",
+      "d": "2027-06-01",
+      "e": "2027-06-05",
+      "label": "会议举办",
+      "url": "https://2027.naacl.org/",
+      "note": "美国旧金山",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "sigmod",
+      "t": "conf",
+      "d": "2027-06-13",
+      "e": "2027-06-18",
+      "label": "会议举办",
+      "url": "https://2027.sigmod.org/calls_papers_important_dates.shtml",
+      "note": "美国加州亨廷顿比奇",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "case",
+      "t": "cam",
+      "d": "2027-06-15",
+      "label": "终稿与作者注册截止",
+      "url": "https://2027.ieeecase.org/key-dates/",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
       "s": "cvpr",
       "t": "conf",
       "d": "2027-06-20",
-      "e": "2027-06-25",
+      "e": "2027-06-24",
       "label": "会议举办",
-      "note": "美国西雅图；Workshop/Tutorial 06-20 至 06-21，主会 06-22 至 06-25",
+      "note": "美国西雅图；Workshop/Tutorial 06-20 至 06-21，主会 06-22 至 06-24",
       "url": "https://cvpr.thecvf.com/Conferences/2027/Dates",
-      "checkedAt": "2026-10-10"
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "facct",
@@ -2183,6 +2916,16 @@
       "note": "地点见官网",
       "checkedAt": "2026-10-11",
       "e": "2027-06-24"
+    },
+    {
+      "s": "isie",
+      "t": "conf",
+      "d": "2027-06-30",
+      "e": "2027-07-03",
+      "label": "会议举办",
+      "url": "https://isie2027.ieee-ies.org/important-dates/",
+      "note": "法国巴黎",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "rss",
@@ -2225,6 +2968,45 @@
       "checkedAt": "2026-09-01"
     },
     {
+      "s": "cdc",
+      "t": "noti",
+      "d": "2027-07-15",
+      "label": "2027 · 录用通知",
+      "url": "https://cdc2027.ieeecss.org/authors/call-for-papers",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "sigir",
+      "t": "conf",
+      "d": "2027-07-19",
+      "e": "2027-07-24",
+      "label": "会议举办",
+      "note": "美国加州圣何塞",
+      "url": "https://sigir2027.org/",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "ccc",
+      "t": "conf",
+      "d": "2027-07-23",
+      "e": "2027-07-26",
+      "label": "会议举办",
+      "url": "https://ccc2027.meeting666.com/",
+      "note": "中国西安",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "icml",
+      "t": "conf",
+      "d": "2027-07-31",
+      "e": "2027-08-06",
+      "label": "会议举办",
+      "note": "巴西里约热内卢；Expo 07-31、Tutorials 08-01、主会 08-02 至 08-04、Workshops 08-05 至 08-06",
+      "url": "https://icml.cc/Conferences/2027",
+      "checkedAt": "2026-12-15"
+    },
+    {
       "s": "kdd",
       "t": "conf",
       "d": "2027-08-01",
@@ -2239,9 +3021,9 @@
       "t": "conf",
       "d": "2027-08-07",
       "label": "京都主会",
-      "url": "https://2027.ijcai.org/",
+      "url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
       "note": "日本京都；横琴卫星活动 08-15 至 08-17",
-      "checkedAt": "2026-10-10",
+      "checkedAt": "2026-12-15",
       "e": "2027-08-13"
     },
     {
@@ -2250,66 +3032,89 @@
       "d": "2027-08-17",
       "e": "2027-08-22",
       "label": "会议举办",
-      "note": "日本京都",
+      "note": "日本京都，主会 8 月 20–22 日，含 17–19 日教程和共址活动",
       "url": "https://2027.aclweb.org/",
-      "checkedAt": "2026-09-01"
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "case",
+      "t": "conf",
+      "d": "2027-08-23",
+      "e": "2027-08-27",
+      "label": "会议举办",
+      "url": "https://www.ieee-ras.org/event/2027-ieee-23rd-international-conference-on-automation-science-and-engineering-case-71151/",
+      "note": "奥地利林茨",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "vldb",
+      "t": "conf",
+      "d": "2027-08-23",
+      "e": "2027-08-27",
+      "label": "会议举办",
+      "url": "https://www.vldb.org/2027/important-dates.html",
+      "note": "希腊雅典",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "etfa",
+      "t": "conf",
+      "d": "2027-09-07",
+      "e": "2027-09-10",
+      "label": "会议举办",
+      "url": "https://etfa2027.ieee-ies.org/",
+      "note": "意大利比萨，论文日期待公布。",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "cdc",
+      "t": "cam",
+      "d": "2027-09-14",
+      "label": "2027 · 终稿截止",
+      "url": "https://cdc2027.ieeecss.org/authors/call-for-papers",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "iros",
+      "t": "conf",
+      "d": "2027-09-27",
+      "e": "2027-10-01",
+      "label": "2027 · 会议举办",
+      "url": "https://2027.ieee-iros.org/",
+      "note": "意大利佛罗伦萨",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "iccv",
       "t": "conf",
-      "d": "2027-10-02",
-      "e": "2027-10-08",
+      "d": "2027-10-03",
+      "e": "2027-10-07",
       "label": "会议举办",
-      "note": "中国香港",
-      "url": "https://www.thecvf.com/?page_id=100",
-      "checkedAt": "2026-09-01"
+      "note": "中国香港；Workshop/Tutorial 10-03 至 10-04，主会 10-05 至 10-07",
+      "url": "https://iccv.thecvf.com/Conferences/2027/Dates",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "cdc",
+      "t": "conf",
+      "d": "2027-12-14",
+      "e": "2027-12-17",
+      "label": "2027 · 会议举办",
+      "url": "https://cdc2027.ieeecss.org/authors/call-for-papers",
+      "note": "葡萄牙里斯本",
+      "checkedAt": "2026-12-15"
     }
   ],
   "watch": [
-    {
-      "s": "ccc",
-      "name": "CCC 2027",
-      "full": "中国控制会议（第 46 届）",
-      "item": "截稿、会期、承办城市全部待公布",
-      "note": "TCCT 官网目前仅发布到 CCC 2026；往届惯例为 7 月底举办、前一年 10 月开投、2 月底截稿（仅供参考，非官方口径）",
-      "url": "https://tcct.amss.ac.cn/",
-      "checkedAt": "2026-09-01"
-    },
-    {
-      "s": "icml",
-      "name": "ICML 2027",
-      "full": "International Conference on Machine Learning",
-      "item": "投稿日期与会期全部待公布",
-      "note": "官方仅公布地点为南美洲；2026 届全文截稿参考值为 1 月底（仅供规划）",
-      "url": "https://icml.cc/Conferences/FutureMeetings",
-      "checkedAt": "2026-09-01"
-    },
-    {
-      "s": "kdd",
-      "name": "KDD 2027 Cycle 2",
-      "full": "ACM SIGKDD 第二轮投稿",
-      "item": "Cycle 2 截稿日待公布",
-      "note": "第二轮具体日期尚未核实，不使用往届月份外推。",
-      "url": "https://kdd2027.kdd.org/",
-      "checkedAt": "2026-10-10"
-    },
-    {
-      "s": "acl",
-      "name": "ACL 2027 投稿周期",
-      "full": "ACL 2027 走 ARR 滚动评审",
-      "item": "承诺周期（commitment deadline）待公布",
-      "note": "可走 2027 年初的 ARR 周期；2026-10-12 周期的承诺对象是 NAACL / COLING 2027",
-      "url": "https://aclrollingreview.org/dates",
-      "checkedAt": "2026-09-01"
-    },
     {
       "s": "emnlp27",
       "name": "EMNLP 2027",
       "full": "Conference on Empirical Methods in Natural Language Processing",
       "item": "日期与地点待公布",
       "note": "ACL 联合 workshop 征集信称暂定 2027 年 11 月初、墨西哥或中美洲（tentative）",
-      "url": "https://2026.emnlp.org/",
-      "checkedAt": "2026-09-01"
+      "url": "https://www.aclweb.org/portal/content/joint-call-workshops-proposals-2027",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "colm27",
@@ -2330,15 +3135,6 @@
       "checkedAt": "2026-09-01"
     },
     {
-      "s": "sigir",
-      "name": "SIGIR 2027",
-      "full": "ACM SIGIR Conference on Research and Development in Information Retrieval",
-      "item": "官方拟定：摘要 2027-01-14、全文 2027-01-21（AoE），待最终确认",
-      "note": "CFP 标注 PROPOSED；不作为已确认截止日期。新增 Agentic IR 与生成式信息访问主题。",
-      "url": "https://sigir2027.org/pages/submit-full.html",
-      "checkedAt": "2026-10-11"
-    },
-    {
       "s": "corl",
       "name": "CoRL / 下一届观察",
       "full": "Conference on Robot Learning",
@@ -2349,48 +3145,12 @@
     },
     {
       "s": "rlc",
-      "name": "RLC / 下一届观察",
+      "name": "RLC 2027",
       "full": "Reinforcement Learning Conference",
-      "item": "投稿日期待核验",
-      "note": "本轮 / 下一届投稿日期本次未核验；仅作为研究社区入口，不代表当前可投。",
-      "url": "https://rl-conference.cc/",
-      "checkedAt": "2026-10-11"
-    },
-    {
-      "s": "case",
-      "name": "CASE 2027",
-      "full": "IEEE International Conference on Automation Science and Engineering",
-      "item": "投稿日期待核验",
-      "note": "本轮 / 下一届投稿日期本次未核验；仅作为研究社区入口，不代表当前可投。",
-      "url": "https://www.ieee-ras.org/conferences-workshops/fully-sponsored/case/",
-      "checkedAt": "2026-10-11"
-    },
-    {
-      "s": "sigmod",
-      "name": "SIGMOD / 2027 观察",
-      "full": "ACM SIGMOD International Conference on Management of Data",
-      "item": "投稿日期待核验",
-      "note": "本轮 / 下一届投稿日期本次未核验；仅作为研究社区入口，不代表当前可投。",
-      "url": "https://2027.sigmod.org/",
-      "checkedAt": "2026-10-11"
-    },
-    {
-      "s": "vldb",
-      "name": "VLDB / PVLDB",
-      "full": "International Conference on Very Large Data Bases",
-      "item": "投稿日期待核验",
-      "note": "本轮 / 下一届投稿日期本次未核验；仅作为研究社区入口，不代表当前可投。",
-      "url": "https://www.vldb.org/",
-      "checkedAt": "2026-10-11"
-    },
-    {
-      "s": "chi",
-      "name": "CHI 2027",
-      "full": "ACM Conference on Human Factors in Computing Systems",
-      "item": "投稿日期待核验",
-      "note": "本轮 / 下一届投稿日期本次未核验；仅作为研究社区入口，不代表当前可投。",
-      "url": "https://chi2027.acm.org/",
-      "checkedAt": "2026-10-11"
+      "item": "本届通过 RLJ 滚动评审，无独立征稿",
+      "note": "5 月 1 日为 RLJ 录用资格日期，具体会期待定。",
+      "url": "https://rl-conference.cc/2027/",
+      "checkedAt": "2026-12-15"
     },
     {
       "s": "iecon",
@@ -2402,49 +3162,31 @@
       "checkedAt": "2026-10-11"
     },
     {
-      "s": "isie",
-      "name": "ISIE / 届次观察",
-      "full": "IEEE International Symposium on Industrial Electronics",
-      "item": "投稿日期待核验",
-      "note": "IEEE IES 官方社区入口已核验；各会议最新 CFP、截止日和投稿轨道尚需逐项核验。",
-      "url": "https://confcomm.ieee-ies.org/home/welcome",
-      "checkedAt": "2026-10-11"
-    },
-    {
-      "s": "icit",
-      "name": "ICIT / 届次观察",
-      "full": "IEEE International Conference on Industrial Technology",
-      "item": "投稿日期待核验",
-      "note": "IEEE IES 官方社区入口已核验；各会议最新 CFP、截止日和投稿轨道尚需逐项核验。",
-      "url": "https://confcomm.ieee-ies.org/home/welcome",
-      "checkedAt": "2026-10-11"
-    },
-    {
-      "s": "indin",
-      "name": "INDIN / 届次观察",
-      "full": "IEEE International Conference on Industrial Informatics",
-      "item": "投稿日期待核验",
-      "note": "IEEE IES 官方社区入口已核验；各会议最新 CFP、截止日和投稿轨道尚需逐项核验。",
-      "url": "https://confcomm.ieee-ies.org/home/welcome",
-      "checkedAt": "2026-10-11"
-    },
-    {
       "s": "etfa",
-      "name": "ETFA / 届次观察",
+      "name": "ETFA 2027",
       "full": "IEEE International Conference on Emerging Technologies and Factory Automation",
-      "item": "投稿日期待核验",
-      "note": "IEEE IES 官方社区入口已核验；各会议最新 CFP、截止日和投稿轨道尚需逐项核验。",
-      "url": "https://confcomm.ieee-ies.org/home/welcome",
-      "checkedAt": "2026-10-11"
+      "item": "2027 年论文截止日待核验",
+      "note": "已公布 9 月 7–10 日在比萨举办，作者页仍列往届日期。",
+      "url": "https://etfa2027.ieee-ies.org/",
+      "checkedAt": "2026-12-15"
     },
     {
-      "s": "icps",
-      "name": "ICPS / 届次观察",
-      "full": "IEEE International Conference on Industrial Cyber-Physical Systems",
-      "item": "投稿日期待核验",
-      "note": "IEEE IES 官方社区入口已核验；各会议最新 CFP、截止日和投稿轨道尚需逐项核验。",
-      "url": "https://confcomm.ieee-ies.org/home/welcome",
-      "checkedAt": "2026-10-11"
+      "s": "iccv",
+      "name": "ICCV 2027",
+      "full": "IEEE/CVF International Conference on Computer Vision",
+      "item": "主会论文截止日待公布",
+      "note": "官网已列会期、演示和 Workshop 提案日期。",
+      "url": "https://iccv.thecvf.com/Conferences/2027/Dates",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "neurips",
+      "name": "NeurIPS 2027",
+      "full": "Neural Information Processing Systems",
+      "item": "下一届主会论文日期待公布",
+      "note": "时间轴中的 2026 年会期仅供回顾。",
+      "url": "https://neurips.cc/",
+      "checkedAt": "2026-12-15"
     }
   ],
   "journals": [
@@ -3057,7 +3799,7 @@
     }
   ],
   "coverageAudit": {
-    "updated": "2026-10-11",
+    "updated": "2026-12-15",
     "scope": "Agent、LLM、工业控制及交叉研究社区；非全学科会议全集。",
     "datePolicy": "已核验日期进入时间轴；待核验、官方拟定与下一届观察分别标注。",
     "frontierPolicy": "前沿关注问题为编辑研究框架；官方研究入口不代表自动同步或对厂商指标独立复现。"

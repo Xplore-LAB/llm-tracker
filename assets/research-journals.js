@@ -176,20 +176,123 @@
   wrapper.innerHTML = '<table class="journal-table"><caption>会议节点列表 · 日期及截止时区以官方说明为准</caption><thead><tr><th scope="col">会议</th><th scope="col">领域 / 等级</th><th scope="col">投稿匹配建议</th><th scope="col">节点</th><th scope="col">日期</th><th scope="col">时区 / 说明</th><th scope="col">来源 / 核验</th></tr></thead><tbody></tbody></table>';
   timeline.after(wrapper);
   const body = wrapper.querySelector('tbody');
+  // A submission is actionable only if its own registration is still possible.
+  TYPES.revision = ['受邀扩展 / 修订', '#6b5b95'];
+  TYPES.wip = ['在研论文', '#6b5b95'];
+  T2STAGE.commit = T2STAGE.revision = T2STAGE.wip = 'other';
+  STAGES.other = ['其他节点', '#756954'];
+  const submissions = new Map();
+  const rounds = [];
+  const deadlines = new Set();
+  const expired = event => event.deadlineAt
+    ? Date.parse(event.deadlineAt) < Date.now()
+    : dleft(event.d) < 0;
+  const originalCompute = computeStages;
+  computeStages = function () {
+    originalCompute();
+    submissions.clear();
+    rounds.length = 0;
+    deadlines.clear();
+    for (const paper of C.events) {
+      if (paper.t !== 'sub' || expired(paper)) continue;
+      const first = paper.abstractDate
+        ? C.events.find(e => e.s === paper.s && e.t === 'abs' && e.d === paper.abstractDate)
+        : paper;
+      if (!first || expired(first)) continue;
+      deadlines.add(first);
+      deadlines.add(paper);
+      rounds.push({first, paper});
+    }
+    rounds.sort((a, b) => a.first.d.localeCompare(b.first.d) || a.paper.d.localeCompare(b.paper.d));
+    for (const round of rounds) {
+      if (!submissions.has(round.paper.s)) submissions.set(round.paper.s, round);
+    }
+    for (const key of Object.keys(stageMap)) {
+      if (submissions.has(key)) stageMap[key] = 'open';
+      else if (stageMap[key] === 'open' || rounds.some(r => r.paper.via === key) ||
+               !C.events.some(e => e.s === key)) stageMap[key] = 'other';
+    }
+  };
+
+  const shortlist = document.createElement('section');
+  shortlist.id = 'submission-dates';
+  shortlist.hidden = true;
+  shortlist.innerHTML = `<div class="submission-heading"><h2>近期可投</h2><span>按最早截止日排序，每个系列显示最近一轮</span>
+    <button type="button" aria-controls="submission-items" aria-expanded="false"></button></div>
+    <ol id="submission-items"></ol>`;
+  document.getElementById('stats').after(shortlist);
+  const list = shortlist.querySelector('ol');
+  const more = shortlist.querySelector('button');
+  const localTime = new Intl.DateTimeFormat('zh-CN', {
+    timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  });
+  function expand(showAll) {
+    more.setAttribute('aria-expanded', String(showAll));
+    more.textContent = showAll ? '收起' : `展开全部 ${list.children.length} 个`;
+    more.hidden = list.children.length <= 4;
+    for (const [index, item] of Array.from(list.children).entries()) {
+      item.hidden = !showAll && index >= 4;
+    }
+  }
+  more.addEventListener('click', () => expand(more.getAttribute('aria-expanded') !== 'true'));
+  function renderSubmissions(events) {
+    const visible = new Set(events);
+    const seen = new Set();
+    const entries = rounds.filter(({first, paper}) => {
+      if (seen.has(paper.s) || (!visible.has(first) && !visible.has(paper))) return false;
+      seen.add(paper.s);
+      return true;
+    });
+    shortlist.hidden = !entries.length;
+    list.replaceChildren(...entries.map(({first, paper}) => {
+      const item = document.createElement('li');
+      item.dataset.series = paper.s;
+      const link = document.createElement('a');
+      link.href = first.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = C.series[paper.s].name + ' ↗';
+      const dates = document.createElement('strong');
+      const paperDate = first.d.slice(0, 4) === paper.d.slice(0, 4) ? paper.d.slice(5) : paper.d;
+      dates.textContent = first === paper ? paper.d + ' 截稿'
+        : first.d + ' 摘要 · ' + paperDate + ' 全文';
+      const detail = document.createElement('span');
+      detail.textContent = paper.label;
+      const time = document.createElement('small');
+      time.textContent = first.deadlineAt
+        ? (first === paper ? '截止' : '摘要') + ' · 北京时间 ' + localTime.format(new Date(first.deadlineAt))
+        : '具体时刻以投稿系统为准';
+      if (dleft(first.d) <= 3) item.classList.add('urgent');
+      item.append(link, dates, detail, time);
+      return item;
+    }));
+    expand(more.getAttribute('aria-expanded') === 'true');
+  }
+  // Keep a still-live AoE deadline on the timeline after local midnight.
+  // Tables and filters always use the original official date.
+  let renderingTimeline = false;
   const originalVisible = confVisible;
   const originalRender = render;
   const val = id => controls.querySelector('#conference-' + id).value;
   const invalidDates = () => val('start') && val('end') && val('start') > val('end');
   let layout = 'timeline', initialized = false;
   confVisible = function () {
-    return originalVisible().filter(event => {
+    const events = originalVisible().filter(event => {
       const series = C.series[event.s];
-      const past = dleft(event.e || event.d) < 0;
+      if (STAGE === 'open' && !deadlines.has(event)) return false;
+      const past = event.deadlineAt ? expired(event) : dleft(event.e || event.d) < 0;
       return !invalidDates() && (!val('topic') || series.priorityTopics?.includes(val('topic'))) && (!val('tier') || series.tag?.tier === val('tier')) &&
         (!val('type') || event.t === val('type')) &&
         (!val('start') || (event.e || event.d) >= val('start')) &&
         (!val('end') || event.d <= val('end')) &&
         (val('status') === 'all' || (val('status') === 'past' ? past : !past));
+    });
+    if (!renderingTimeline) return events;
+    return events.map(event => {
+      if (!event.deadlineAt || expired(event) || dleft(event.d) >= 0) return event;
+      const local = localTime.format(new Date(event.deadlineAt));
+      return {...event, d: fmtToday(), note: `北京时间 ${local} 截止。官网日期 ${event.d}。${event.note}`};
     });
   };
   function cell(row, value) {
@@ -198,13 +301,23 @@
     row.append(td); return td;
   }
   render = function () {
-    if (VIEW === 'conf') SHOWPAST = val('status') !== 'upcoming';
-    originalRender();
+    if (VIEW === 'conf' && C?.events) {
+      computeStages();
+      renderStats();
+      SHOWPAST = val('status') !== 'upcoming';
+    }
+    renderingTimeline = true;
+    try { originalRender(); } finally { renderingTimeline = false; }
     const conference = VIEW === 'conf';
     priorities.hidden = !conference;
     controls.hidden = !conference; status.hidden = !conference;
     wrapper.hidden = !conference || layout !== 'list';
-    if (!conference) return;
+    frontier.hidden = !conference;
+    shortlist.hidden = !conference;
+    if (!conference || !C?.events) return;
+    const watchLabel = document.querySelector('#watchwrap .watch-t span');
+    if (watchLabel) watchLabel.textContent = '日期待公布、待核验或采用其他评审方式的会议';
+    updateFrontier();
     if (!initialized) {
       for (const tier of [...new Set(Object.values(C.series).map(s => s.tag?.tier).filter(Boolean))].sort()) {
         controls.querySelector('#conference-tier').add(new Option(tier, tier));
@@ -213,6 +326,7 @@
       initialized = true;
     }
     const events = confVisible();
+    renderSubmissions(events);
     const fieldNames = Object.fromEntries(FIELDS);
     const sort = val('sort');
     events.sort((a, b) => {
@@ -232,7 +346,8 @@
       cell(row, series.submissionFit);
       cell(row, event.label || TYPES[event.t]?.[0]);
       cell(row, event.d + (event.e ? ' 至 ' + event.e : ''));
-      cell(row, event.note);
+      const local = event.deadlineAt ? '北京时间 ' + localTime.format(new Date(event.deadlineAt)) : '';
+      cell(row, [event.note, local].filter(Boolean).join(' · '));
       const source = document.createElement('div');
       if (event.url) {
         const link = document.createElement('a'); link.href = event.url;
@@ -243,9 +358,12 @@
     }));
     timeline.style.display = layout === 'list' ? 'none' : '';
     status.textContent = invalidDates() ? '起始日期不能晚于结束日期，请调整区间。' :
-      `显示 ${events.length} / ${C.events.length} 个已公布日期节点` + (events.length ? ' · 日期待公布条目见下方观望区' : ' · 暂无匹配结果，请调整或重置筛选');
+      `显示 ${events.length} / ${C.events.length} 个已公布日期节点` + (events.length ? ' · 待核验条目见下方观望区' : ' · 暂无匹配结果，请调整或重置筛选');
     for (const button of controls.querySelectorAll('[data-conf-layout]')) button.setAttribute('aria-pressed', String(button.dataset.confLayout === layout));
   };
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && VIEW === 'conf' && C?.events) render();
+  });
   controls.addEventListener('input', () => { if (VIEW === 'conf') render(); });
   controls.addEventListener('change', () => { if (VIEW === 'conf') render(); });
   controls.addEventListener('click', event => {
@@ -259,64 +377,62 @@
       renderToolbar(); render();
     }
   });
-})();
 
-// The panorama covers relevant communities even when no deadline is confirmed.
-(() => {
-  const section = document.getElementById('conference-frontier');
-  if (!section) return;
-  document.getElementById('conference-priorities').before(section);
-  TYPES.revision = ['受邀扩展 / 修订', '#6b5b95'];
-  const originalRender = render;
-  const cards = Array.from(section.querySelectorAll('.frontier-venue'));
-  const controls = section.querySelector('.journal-controls');
-  const val = id => section.querySelector('#frontier-' + id).value;
-  let initialized = false;
-  function update() {
-    if (!initialized) {
-      for (const card of cards) {
-        const events = C.events.filter(event => event.s === card.dataset.series && event.t === 'sub').sort((a, b) => a.d.localeCompare(b.d));
-        const future = events.find(event => dleft(event.e || event.d) >= 0);
-        const last = events.at(-1);
-        card.dataset.status = future ? 'upcoming' : last ? 'closed' : 'unknown';
-        const state = card.querySelector('.frontier-state');
-        if (future) {
-          state.textContent = `已核验 · 截止未到：${future.d} · ${future.label}。${future.note || ''}`;
-          const registration = C.events.find(event => event.s === card.dataset.series && event.t === 'abs' && event.d <= future.d);
-          if (registration) state.textContent += ` 摘要 / 注册：${registration.d}。`;
-        } else if (last) {
-          state.textContent = `已核验 · 本轮已截稿：${last.d}；关注下一届或独立轨道 CFP。`;
-        } else {
-          const watch = C.watch?.find(item => item.s === card.dataset.series);
-          state.textContent = `日期待核验 / 观察：${watch?.item || '本轮 / 下一届截止日未核验'}。`;
-        }
+  // Keep the community directory independent of the timeline filters.
+  const frontier = document.getElementById('conference-frontier');
+  document.getElementById('conference-priorities').before(frontier);
+  const cards = Array.from(frontier.querySelectorAll('.frontier-venue'));
+  const frontierControls = frontier.querySelector('.journal-controls');
+  const frontierValue = id => frontier.querySelector('#frontier-' + id).value;
+  function updateFrontier() {
+    for (const card of cards) {
+      const key = card.dataset.series;
+      const entry = submissions.get(key);
+      const route = rounds.find(r => r.paper.via === key);
+      const last = C.events.filter(e => e.s === key && e.t === 'sub')
+        .sort((a, b) => a.d.localeCompare(b.d)).at(-1);
+      card.dataset.status = entry ? 'upcoming' : last && !route ? 'closed' : 'unknown';
+      const state = card.querySelector('.frontier-state');
+      if (entry) {
+        const {first, paper} = entry;
+        const registration = first === paper ? '' : `摘要 / 注册 ${first.d} · `;
+        state.textContent = `${registration}${paper.label} ${paper.d}。${paper.note || ''}`;
+      } else if (route) {
+        state.textContent = `本周期截止 ${route.paper.d}，投稿入口见 ${C.series[route.paper.s].name}。`;
+      } else if (last) {
+        state.textContent = expired(last)
+          ? `本轮已截稿 · ${last.d}`
+          : `摘要已截止 · 已登记的作者仍可在 ${last.d} 前提交全文。`;
+      } else {
+        const watch = C.watch?.find(item => item.s === key);
+        state.textContent = watch?.item || '本轮截止日待核验';
       }
-      initialized = true;
     }
-    const query = val('query').trim().toLocaleLowerCase();
+    const query = frontierValue('query').trim().toLocaleLowerCase();
     let count = 0;
     for (const card of cards) {
-      card.hidden = !!((val('domain') && card.dataset.domain !== val('domain')) ||
-        (val('status') && card.dataset.status !== val('status')) ||
+      card.hidden = !!((frontierValue('domain') && card.dataset.domain !== frontierValue('domain')) ||
+        (frontierValue('status') && card.dataset.status !== frontierValue('status')) ||
         (query && !card.textContent.toLocaleLowerCase().includes(query)));
       if (!card.hidden) count++;
     }
-    for (const group of section.querySelectorAll('.frontier-domain')) {
+    for (const group of frontier.querySelectorAll('.frontier-domain')) {
       group.hidden = !Array.from(group.querySelectorAll('.frontier-venue')).some(card => !card.hidden);
-      if (val('domain') || val('status') || query) group.open = !group.hidden;
+      if (frontierValue('domain') || frontierValue('status') || query) group.open = !group.hidden;
     }
-    section.querySelector('#frontier-results').textContent = count ? `显示 ${count} 个社区 · 展开分支查看投稿匹配和来源` : '暂无匹配社区，请调整或重置筛选';
+    frontier.querySelector('#frontier-results').textContent = count ? `显示 ${count} 个社区 · 展开分支查看投稿匹配和来源` : '暂无匹配社区，请调整或重置筛选';
   }
-  render = function () {
-    originalRender();
-    section.hidden = VIEW !== 'conf';
-    if (VIEW === 'conf') update();
-  };
-  controls.addEventListener('input', update);
-  controls.addEventListener('change', update);
-  section.querySelector('#frontier-reset').addEventListener('click', () => {
-    for (const input of controls.querySelectorAll('input,select')) input.value = '';
-    for (const group of section.querySelectorAll('.frontier-domain')) group.open = false;
-    update();
+  frontierControls.addEventListener('input', updateFrontier);
+  frontierControls.addEventListener('change', updateFrontier);
+  frontier.querySelector('#frontier-reset').addEventListener('click', () => {
+    for (const input of frontierControls.querySelectorAll('input,select')) input.value = '';
+    for (const group of frontier.querySelectorAll('.frontier-domain')) group.open = false;
+    updateFrontier();
   });
+
+  // Cached data can finish loading before this script runs.
+  if (VIEW === 'conf' && C?.events && R?.directions) {
+    renderToolbar();
+    render();
+  }
 })();

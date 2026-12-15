@@ -32,7 +32,7 @@ def build():
 <p>{esc(journal['note'])}</p><p class="journal-fit">匹配建议：{esc(journal.get('submissionFit', ''))}</p><p class="journal-mode">{esc(mode)}</p>
 <p><a href="{esc(journal['guide'])}" target="_blank" rel="noopener noreferrer">官方投稿指南 / 官网 ↗</a> {source}</p>
 <small>{esc(checked)}</small></article>''')
-    section = '<!-- JOURNALS_START -->\n<section id="conference-journals" hidden><h2>期刊投稿 · CCF-A 与领域期刊</h2><p class="journal-intro">更新 ' + esc(data['meta']['updated']) + ' · ' + str(len(cards)) + ' 本期刊。CCF 分级与领域定位分别展示；高水平期刊参考不表示与 CCF-A 等价。普通稿件滚动投稿，特刊按官方 CFP；逐条保留核验口径。</p><div class="journal-grid">' + '\n'.join(cards) + '</div></section>\n<!-- JOURNALS_END -->'
+    section = '<!-- JOURNALS_START -->\n<section id="conference-journals" hidden><h2>期刊投稿 · CCF-A 与领域期刊</h2><p class="journal-intro">更新 ' + esc(data['meta'].get('journalsUpdated', data['meta']['updated'])) + ' · ' + str(len(cards)) + ' 本期刊。CCF 分级与领域定位分别展示；高水平期刊参考不表示与 CCF-A 等价。普通稿件滚动投稿，特刊按官方 CFP；逐条保留核验口径。</p><div class="journal-grid">' + '\n'.join(cards) + '</div></section>\n<!-- JOURNALS_END -->'
     page = ROOT / 'research/index.html'
     content = page.read_text()
     if '<!-- JOURNALS_START -->' in content:
