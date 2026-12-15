@@ -3,7 +3,7 @@
     "purpose": "科研会议时间轴：AI 顶会与控制/机器人会议的投稿节点、通知日与会期，帮助提前规划投稿与参会",
     "fields": {
       "series": "会议系列：name 简称 / full 全称 / org 主办方 / field 领域（ai=AI 顶会，control=控制与机器人）/ color",
-      "events": "s 关联会议系列，t 区分摘要 abs、初稿 sub、提案 prop、承诺 commit、受邀修订 revision、在研论文 wip、通知 noti、终稿 cam、会期 conf。d 和 e 为官方起止日期。deadlineAt 为含时区的截止时间，abstractDate 关联同一轮必交摘要，via 标注评审入口。",
+      "events": "s 关联会议系列，t 区分投稿开通 open、摘要 abs、初稿 sub、提案 prop、承诺 commit、受邀修订 revision、在研论文 wip、通知 noti、终稿 cam、会期 conf。d 和 e 为官方起止日期。deadlineAt 为含时区的截止时间，abstractDate 关联同一轮必交摘要，via 标注评审入口。",
       "watch": "观望区保留未公布、待核验或采用特殊评审机制的会议，已确定的会期单独进入时间轴。",
       "series.hist": "往届情况：text 为最近一届已举办会议的年份/城市/会期/录用数据（口径逐条标注：官方公告、官方复盘、录用通知口径、官方未公布），url 为来源",
       "series.tag": "会议定位标签：focus 为研究方向，tier 为水平分级",
@@ -1975,11 +1975,20 @@
     },
     {
       "s": "ccc",
+      "t": "open",
+      "d": "2026-10-01",
+      "label": "会议网站投稿开通",
+      "url": "https://ccc2027.meeting666.com/",
+      "note": "",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "s": "ccc",
       "t": "sub",
-      "d": "2026-12-15",
+      "d": "2027-01-27",
       "label": "论文初稿截止",
       "url": "https://ccc2027.meeting666.com/",
-      "note": "官网未注明截止时刻，请以投稿系统为准。",
+      "note": "以官网「重要日期」为准。较早版征文 PDF 仍列 2026-12-15。官网未注明截止时刻，请以投稿系统为准。",
       "checkedAt": "2026-12-15"
     },
     {

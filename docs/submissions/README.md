@@ -27,3 +27,5 @@ SIGIR 官方日期标为 PROPOSED，只进入观望区。NAACL / COLING 共享 A
 “近期可投”、阶段筛选和研究视野共用同一判定。初稿用 `sub`，必须先交摘要时在该轮全文节点填 `abstractDate`，与同系列对应的 `abs` 日期一致。每个系列优先展示尚可登记的最近一轮。提案、在研论文、承诺、受邀修订和终稿单独列示。已登记作者可在完整时间轴查看余下节点。已核实截止时刻的节点填写带时区的 ISO 8601 `deadlineAt`，页面提供北京时间换算，其余按官方日期筛选。期刊更新日单独记录在 `meta.journalsUpdated`。
 
 2026-12-15 按 [CCF 推荐目录第七版](https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml) 核对会议及期刊全称。IJCAI 为 B 类，AISTATS 和 TII 为 C 类。版本和核对日期见 `meta.classification`，已收录条目的 `classificationSource` 指向目录对应页。`tag.position` 保留领域定位。ARR 为评审机制，中国控制会议与计算复杂性会议虽同缩写 CCC，分级按全称匹配。
+
+2026-12-15 按 [CCC 2027 官网重要日期](https://ccc2027.meeting666.com/) 将初稿截止修订为 2027-01-27，并补记 2026-10-01 投稿开通节点（open）。较早的征文 PDF 初稿日期为 2026-12-15。投稿开通节点和初稿截止节点分别记录。

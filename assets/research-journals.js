@@ -204,7 +204,8 @@
   // A submission is actionable only if its own registration is still possible.
   TYPES.revision = ['受邀扩展 / 修订', '#6b5b95'];
   TYPES.wip = ['在研论文', '#6b5b95'];
-  T2STAGE.commit = T2STAGE.revision = T2STAGE.wip = 'other';
+  TYPES.open = ['投稿开通', '#756954'];
+  T2STAGE.commit = T2STAGE.revision = T2STAGE.wip = T2STAGE.open = 'other';
   STAGES.other = ['其他节点', '#756954'];
   const field = controls.querySelector('#conference-field');
   const stage = controls.querySelector('#conference-stage');
