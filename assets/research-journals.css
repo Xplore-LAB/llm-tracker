@@ -19,14 +19,27 @@
 .journal-table h3,.journal-table p{font-size:inherit;margin:0}.journal-table a{color:#2e5e8a;text-underline-offset:3px}.journal-table th{white-space:nowrap}
 .dark .journal-controls input,.dark .journal-controls select,.dark .journal-controls button{background:#20242e}.dark .journal-layout button[aria-pressed=true]{background:#2e5e8a}.dark .journal-table a{color:#9fc4e4}
 @media(max-width:480px){.journal-controls{gap:10px}.journal-controls label{max-width:100%}.journal-controls input[type=search]{width:190px}}
-#conference-controls,#conference-results,#conference-list{position:relative;z-index:1;max-width:1116px;margin:18px auto}
-#conference-controls[hidden],#conference-results[hidden],#conference-list[hidden]{display:none}
-/* The status selector controls past events consistently in both layouts. */
+#conference-controls,#conference-results,#conference-list,#conference-notes{position:relative;z-index:1;max-width:1116px;margin:12px auto}
+#conference-controls[hidden],#conference-results[hidden],#conference-list[hidden],#conference-notes[hidden]{display:none}
+#conference-controls{display:block}
+.conference-filter-row{display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px}
+#conference-more{margin-top:8px}
+#conference-more summary,#conference-notes summary{font-size:.8rem;font-weight:600;cursor:pointer}
+#conference-more .conference-filter-row{margin-top:8px}
+#conference-notes{margin-top:24px}
+#conference-notes .journal-intro{margin:8px 0}
+#conference-notes .caveat,#conference-notes .stats{margin-left:0;margin-right:0}
+#conference-notes a,#conference-journals .journal-intro a{color:inherit;text-underline-offset:3px}
 #tlwrap .pasttoggle{display:none}
-@media(max-width:1160px){#conference-controls,#conference-results,#conference-list{margin-left:22px;margin-right:22px}}
-#conference-priorities{position:relative;z-index:1;max-width:1116px;margin:18px auto}
-#conference-priorities[hidden]{display:none}
-@media(max-width:1160px){#conference-priorities{margin-left:22px;margin-right:22px}}
+@media(max-width:1160px){#conference-controls,#conference-results,#conference-list,#conference-notes{margin-left:22px;margin-right:22px}}
+@media(max-width:480px){
+  #views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,345px);margin-inline:auto;box-sizing:border-box}
+  #views .vbtn{padding-inline:6px}
+}
+@media(max-width:560px){
+  #conference-controls,#conference-results,#conference-list,#conference-notes{margin-left:13px;margin-right:13px}
+  .conference-filter-row label{flex:1 1 115px}
+}
 #conference-frontier{position:relative;z-index:1;max-width:1116px;margin:24px auto;padding:20px;border:1px solid rgba(138,130,112,.4);border-radius:9px;box-sizing:border-box}
 #conference-frontier[hidden],.frontier-domain[hidden],.frontier-venue[hidden]{display:none}
 #conference-frontier h2{font-size:1.2rem;margin:0 0 12px}.frontier-domain,.frontier-sources{border-top:1px solid rgba(138,130,112,.3);padding:12px 0}
@@ -40,7 +53,7 @@
 @media(max-width:1160px){#conference-frontier{margin-left:22px;margin-right:22px}}
 
 /* First required submission dates, in the research log's existing palette. */
-#submission-dates{position:relative;max-width:1160px;margin:18px auto 12px;padding:0 22px}
+#submission-dates{position:relative;max-width:1160px;margin:12px auto;padding:0 22px}
 .submission-heading{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin-bottom:9px}
 .submission-heading h2{font-size:1.05rem}
 .submission-heading span,#submission-items small{font-size:.73rem;color:#615e53}
@@ -50,7 +63,6 @@
 #submission-items a{color:#2e5e8a;font-size:.88rem;font-weight:700;text-decoration:none}
 #watchwrap .wnote[hidden]{display:none}
 .conference-grade{display:inline-block;margin-left:6px;padding:1px 5px;background:#e7edf1;color:#305877;border-radius:4px;font:600 .68rem/1.5 system-ui;white-space:nowrap}
-#conference-priorities a,#conference-journals .journal-intro a{color:inherit;text-underline-offset:3px}
 #submission-items a::after{content:"";position:absolute;inset:0}
 #submission-items a:hover,.submission-heading button:hover{text-decoration:underline}
 #submission-items strong,#submission-items span,#submission-items small{display:block}
@@ -61,7 +73,7 @@
 @media(max-width:1000px){#submission-items{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
   #submission-dates{padding:0 13px}
-  .submission-heading span{order:3;width:100%}
+  .submission-heading span{display:none}
   #submission-items{grid-template-columns:1fr;gap:6px}
   #submission-items li:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:9px 11px;align-items:baseline;border-top-width:1px;border-left:3px solid #2e5e8a}
   #submission-items li.urgent:not([hidden]){border-left-color:#b03a2e}

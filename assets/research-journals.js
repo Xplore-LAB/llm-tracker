@@ -1,28 +1,31 @@
-// Journals share the research page's view navigation with the conference timeline.
+// Journals and research communities share the research page's view navigation with the conference timeline.
 (() => {
-  const section = document.getElementById('conference-journals');
-  if (!section) return;
+  const sections = new Map([
+    ['journal', document.getElementById('conference-journals')],
+    ['frontier', document.getElementById('conference-frontier')]
+  ].filter(([, section]) => section));
 
   TYPES.commit = ['承诺到会议', '#6b5b95'];
-  VIEWS.push(['journal', '📖 期刊投稿']);
+  const labels = { journal: '📖 期刊投稿', frontier: '🔎 研究视野' };
+  for (const view of sections.keys()) VIEWS.push([view, labels[view]]);
   const originalRender = render;
   const originalToolbar = renderToolbar;
   const originalCaveat = renderCaveat;
   const originalSetView = setView;
 
   renderToolbar = function () {
-    if (VIEW !== 'journal') originalToolbar();
+    if (!sections.has(VIEW)) originalToolbar();
   };
   renderCaveat = function () {
-    if (VIEW !== 'journal') originalCaveat();
+    if (!sections.has(VIEW)) originalCaveat();
   };
   render = function () {
-    const journal = VIEW === 'journal';
-    section.hidden = !journal;
+    const supplemental = sections.has(VIEW);
+    for (const [view, section] of sections) section.hidden = view !== VIEW;
     for (const id of ['toolbar', 'stats', 'caveat']) {
-      document.getElementById(id).style.display = journal ? 'none' : '';
+      document.getElementById(id).style.display = supplemental ? 'none' : '';
     }
-    if (journal) {
+    if (supplemental) {
       for (const id of ['board', 'countdown', 'tlwrap', 'watchwrap']) {
         document.getElementById(id).style.display = 'none';
       }
@@ -37,11 +40,10 @@
     history.replaceState(null, '', url);
   };
 
-  if (new URLSearchParams(location.search).get('view') === 'journal') {
-    VIEW = 'journal';
-  }
+  const initialView = new URLSearchParams(location.search).get('view');
+  if (sections.has(initialView)) VIEW = initialView;
   renderViews();
-  if (VIEW === 'journal') render();
+  if (sections.has(VIEW)) render();
 })();
 
 // Both layouts use the same filtered and sorted collection.
@@ -154,26 +156,38 @@
   controls.className = 'journal-controls conference-controls';
   controls.hidden = true;
   controls.innerHTML = `
-    <div class="journal-layout" role="group" aria-label="会议展示形式">
-      <button type="button" data-conf-layout="timeline" aria-pressed="true">时间轴</button>
-      <button type="button" data-conf-layout="list" aria-pressed="false">列表</button>
+    <div class="conference-filter-row">
+      <div class="journal-layout" role="group" aria-label="会议展示形式">
+        <button type="button" data-conf-layout="timeline" aria-pressed="true">时间轴</button>
+        <button type="button" data-conf-layout="list" aria-pressed="false">列表</button>
+      </div>
+      <label>CCF 等级<select id="conference-tier"><option value="">全部等级</option></select></label>
+      <label>节点类型<select id="conference-type"><option value="">全部节点</option></select></label>
+      <button type="button" id="conference-reset">重置筛选</button>
     </div>
-    <label>研究方向<select id="conference-topic"><option value="">全部方向</option><option value="agent">Agent</option><option value="llm">LLM</option><option value="industrial">工业控制</option></select></label>
-    <label>CCF 等级<select id="conference-tier"><option value="">全部等级</option></select></label>
-    <label>节点类型<select id="conference-type"><option value="">全部节点</option></select></label>
-    <label>日期起<input id="conference-start" type="date"></label>
-    <label>日期止<input id="conference-end" type="date"></label>
-    <label>时间状态<select id="conference-status"><option value="upcoming">当前及未来</option><option value="all">全部（含历史）</option><option value="past">已结束</option></select></label>
-    <label>列表排序<select id="conference-sort"><option value="date-asc">日期从近到远</option><option value="date-desc">日期从远到近</option><option value="priority">研究方向优先</option><option value="tier">CCF 等级</option><option value="name">会议名称 A–Z</option></select></label>
-    <button type="button" id="conference-reset">重置筛选</button>`;
-  const priorities = document.createElement('p');
-  priorities.id = 'conference-priorities'; priorities.className = 'journal-intro'; priorities.hidden = true;
-  priorities.textContent = '投稿关注顺序为 Agent → LLM → 工业控制。方向匹配为站内建议。';
-  timeline.before(priorities, controls);
+    <details id="conference-more">
+      <summary>更多筛选</summary>
+      <div class="conference-filter-row">
+        <label>研究方向<select id="conference-topic"><option value="">全部方向</option><option value="agent">Agent</option><option value="llm">LLM</option><option value="industrial">工业控制</option></select></label>
+        <label>日期起<input id="conference-start" type="date"></label>
+        <label>日期止<input id="conference-end" type="date"></label>
+        <label>时间状态<select id="conference-status"><option value="upcoming">当前及未来</option><option value="all">全部（含历史）</option><option value="past">已结束</option></select></label>
+        <label>列表排序<select id="conference-sort"><option value="date-asc">日期从近到远</option><option value="date-desc">日期从远到近</option><option value="priority">研究方向优先</option><option value="tier">CCF 等级</option><option value="name">会议名称 A–Z</option></select></label>
+      </div>
+    </details>`;
+  const stats = document.getElementById('stats');
+  const caveat = document.getElementById('caveat');
+  const notes = document.createElement('details');
+  notes.id = 'conference-notes';
+  notes.hidden = true;
+  notes.innerHTML = '<summary>数据与分级说明</summary><p id="conference-priorities" class="journal-intro"></p>';
+  const priorities = notes.querySelector('p');
+  document.getElementById('watchwrap').after(notes);
+  document.getElementById('countdown').before(controls);
   const status = document.createElement('p');
   status.id = 'conference-results'; status.className = 'journal-results';
   status.setAttribute('role', 'status'); status.hidden = true;
-  timeline.before(status);
+  controls.after(status);
   const wrapper = document.createElement('div');
   wrapper.id = 'conference-list'; wrapper.className = 'journal-table-wrap'; wrapper.hidden = true;
   wrapper.innerHTML = '<table class="journal-table"><caption>会议节点列表 · 日期及截止时区以官方说明为准</caption><thead><tr><th scope="col">会议</th><th scope="col">领域 / 等级</th><th scope="col">投稿匹配建议</th><th scope="col">节点</th><th scope="col">日期</th><th scope="col">时区 / 说明</th><th scope="col">来源 / 核验</th></tr></thead><tbody></tbody></table>';
@@ -223,7 +237,7 @@
   shortlist.innerHTML = `<div class="submission-heading"><h2>近期可投</h2><span>按最早截止日排序，每个系列显示最近一轮</span>
     <button type="button" aria-controls="submission-items" aria-expanded="false"></button></div>
     <ol id="submission-items"></ol>`;
-  document.getElementById('stats').after(shortlist);
+  document.getElementById('toolbar').after(shortlist);
   const list = shortlist.querySelector('ol');
   const more = shortlist.querySelector('button');
   const localTime = new Intl.DateTimeFormat('zh-CN', {
@@ -331,22 +345,30 @@
     row.append(td); return td;
   }
   render = function () {
-    if (VIEW === 'conf' && C?.events) {
+    const conference = VIEW === 'conf';
+    const community = VIEW === 'frontier';
+    if (C?.events && (conference || community)) {
       computeStages();
-      renderStats();
-      SHOWPAST = val('status') !== 'upcoming';
+      if (conference) {
+        renderStats();
+        SHOWPAST = val('status') !== 'upcoming';
+      }
+    }
+    notes.hidden = !conference;
+    if (conference && !notes.contains(stats)) {
+      priorities.after(caveat, stats);
+    } else if (!conference && notes.contains(stats)) {
+      shortlist.after(stats, caveat);
     }
     renderingTimeline = true;
     try { originalRender(); } finally { renderingTimeline = false; }
-    const conference = VIEW === 'conf';
-    priorities.hidden = !conference;
     controls.hidden = !conference; status.hidden = !conference;
     wrapper.hidden = !conference || layout !== 'list';
-    frontier.hidden = !conference;
     shortlist.hidden = !conference;
-    if (!conference || !C?.events) return;
+    if (!C?.events) return;
+    if (community) updateFrontier();
+    if (!conference) return;
     updateWatch();
-    updateFrontier();
     if (!initialized) {
       const directory = C.meta.classification;
       if (directory) {
@@ -401,7 +423,7 @@
     for (const button of controls.querySelectorAll('[data-conf-layout]')) button.setAttribute('aria-pressed', String(button.dataset.confLayout === layout));
   };
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && VIEW === 'conf' && C?.events) render();
+    if (!document.hidden && (VIEW === 'conf' || VIEW === 'frontier') && C?.events) render();
   });
   controls.addEventListener('input', () => { if (VIEW === 'conf') render(); });
   controls.addEventListener('change', () => { if (VIEW === 'conf') render(); });
@@ -419,7 +441,6 @@
 
   // Keep the community directory independent of the timeline filters.
   const frontier = document.getElementById('conference-frontier');
-  document.getElementById('conference-priorities').before(frontier);
   const cards = Array.from(frontier.querySelectorAll('.frontier-venue'));
   const frontierControls = frontier.querySelector('.journal-controls');
   const frontierValue = id => frontier.querySelector('#frontier-' + id).value;
@@ -470,7 +491,7 @@
   });
 
   // Cached data can finish loading before this script runs.
-  if (VIEW === 'conf' && C?.events && R?.directions) {
+  if ((VIEW === 'conf' || VIEW === 'frontier') && C?.events && R?.directions) {
     renderToolbar();
     render();
   }
