@@ -60,7 +60,7 @@
     <label>关键词<input id="journal-query" type="search" placeholder="名称、领域或研究方向"></label>
     <label>领域<select id="journal-field"><option value="">全部领域</option></select></label>
     <label>研究方向<select id="journal-topic"><option value="">全部方向</option><option value="agent">Agent</option><option value="llm">LLM</option><option value="industrial">工业控制</option></select></label>
-    <label>CCF 等级<select id="journal-ccf"><option value="">全部等级</option><option>A</option><option>B</option><option value="unknown">未核定</option></select></label>
+    <label>CCF 等级<select id="journal-ccf"><option value="">全部等级</option><option>A</option><option>B</option><option>C</option><option value="unknown">未入 CCF 目录</option></select></label>
     <label>IF 年份<select id="journal-year"><option value="">全部年份</option></select></label>
     <label>最低 IF<input id="journal-min" type="number" min="0" step="0.1" placeholder="不限"></label>
     <label>最高 IF<input id="journal-max" type="number" min="0" step="0.1" placeholder="不限"></label>
@@ -86,7 +86,7 @@
   for (const year of [...new Set(cards.map(card => card.dataset.year).filter(Boolean))].sort().reverse()) years.add(new Option(year, year));
   const rows = new Map(cards.map(card => {
     const row = document.createElement('tr');
-    const cells = [card.querySelector('h3'), card.dataset.field, card.dataset.ccf === 'unknown' ? '未核定' : 'CCF-' + card.dataset.ccf, card.querySelector('.journal-impact'), card.querySelector('.journal-mode'), card.querySelector('a[href]')];
+    const cells = [card.querySelector('h3'), card.dataset.field, card.dataset.ccf === 'unknown' ? '未入 CCF 目录' : 'CCF-' + card.dataset.ccf, card.querySelector('.journal-impact'), card.querySelector('.journal-mode'), card.querySelector('a[href]')];
     // Use the official submission link, independently of the metric source link.
     cells[5] = Array.from(card.querySelectorAll('a')).find(a => a.textContent.includes('官方投稿'));
     for (const content of cells) {
@@ -119,7 +119,10 @@
         if (b.dataset.if === '') return -1;
         return (Number(a.dataset.if) - Number(b.dataset.if)) * (sort === 'if-desc' ? -1 : 1);
       }
-      if (sort === 'ccf') return a.dataset.ccf.localeCompare(b.dataset.ccf);
+      if (sort === 'ccf') {
+        const rank = v => ({ A: 0, B: 1, C: 2 }[v] ?? 3);
+        return rank(a.dataset.ccf) - rank(b.dataset.ccf) || a.dataset.name.localeCompare(b.dataset.name, 'en');
+      }
       if (sort === 'name') return a.dataset.name.localeCompare(b.dataset.name, 'en');
       return cards.indexOf(a) - cards.indexOf(b);
     });
@@ -156,16 +159,16 @@
       <button type="button" data-conf-layout="list" aria-pressed="false">列表</button>
     </div>
     <label>研究方向<select id="conference-topic"><option value="">全部方向</option><option value="agent">Agent</option><option value="llm">LLM</option><option value="industrial">工业控制</option></select></label>
-    <label>会议等级<select id="conference-tier"><option value="">全部等级</option></select></label>
+    <label>CCF 等级<select id="conference-tier"><option value="">全部等级</option></select></label>
     <label>节点类型<select id="conference-type"><option value="">全部节点</option></select></label>
     <label>日期起<input id="conference-start" type="date"></label>
     <label>日期止<input id="conference-end" type="date"></label>
     <label>时间状态<select id="conference-status"><option value="upcoming">当前及未来</option><option value="all">全部（含历史）</option><option value="past">已结束</option></select></label>
-    <label>列表排序<select id="conference-sort"><option value="date-asc">日期从近到远</option><option value="date-desc">日期从远到近</option><option value="priority">研究方向优先</option><option value="tier">会议等级</option><option value="name">会议名称 A–Z</option></select></label>
+    <label>列表排序<select id="conference-sort"><option value="date-asc">日期从近到远</option><option value="date-desc">日期从远到近</option><option value="priority">研究方向优先</option><option value="tier">CCF 等级</option><option value="name">会议名称 A–Z</option></select></label>
     <button type="button" id="conference-reset">重置筛选</button>`;
   const priorities = document.createElement('p');
   priorities.id = 'conference-priorities'; priorities.className = 'journal-intro'; priorities.hidden = true;
-  priorities.textContent = '投稿关注：Agent → LLM → 工业控制。方向标签和匹配建议为站内编辑判断，等级与截止日期以官方来源为准；提案、承诺和正式论文投稿分别标注。';
+  priorities.textContent = '投稿关注顺序为 Agent → LLM → 工业控制。方向匹配为站内建议。';
   timeline.before(priorities, controls);
   const status = document.createElement('p');
   status.id = 'conference-results'; status.className = 'journal-results';
@@ -236,6 +239,13 @@
     }
   }
   more.addEventListener('click', () => expand(more.getAttribute('aria-expanded') !== 'true'));
+  function tierBadge(series) {
+    const badge = document.createElement('em');
+    badge.className = 'conference-grade';
+    badge.textContent = series.tag.tier;
+    badge.title = series.classificationNote || C.meta.classification?.edition || series.tag.tier;
+    return badge;
+  }
   function renderSubmissions(events) {
     const visible = new Set(events);
     const seen = new Set();
@@ -252,7 +262,9 @@
       link.href = first.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = C.series[paper.s].name + ' ↗';
+      const series = C.series[paper.s];
+      link.textContent = series.name + ' ↗';
+      link.append(tierBadge(series));
       const dates = document.createElement('strong');
       const paperDate = first.d.slice(0, 4) === paper.d.slice(0, 4) ? paper.d.slice(5) : paper.d;
       dates.textContent = first === paper ? paper.d + ' 截稿'
@@ -275,7 +287,25 @@
   const originalVisible = confVisible;
   const originalRender = render;
   const val = id => controls.querySelector('#conference-' + id).value;
+  // Some watch entries use a year suffix for the next edition (e.g. emnlp27).
+  const watchKey = item => C.series[item.s] ? item.s : item.s.replace(/[0-9]{2}$/, '');
+  function updateWatch() {
+    const label = document.querySelector('#watchwrap .watch-t span');
+    if (!label) return;
+    const entries = new Map((C.watch || []).map(item => [item.name, C.series[watchKey(item)]]));
+    let visible = 0;
+    for (const title of document.querySelectorAll('#watchwrap .wn-name')) {
+      title.querySelector('.conference-grade')?.remove();
+      const series = entries.get(title.textContent.trim());
+      if (series) title.append(tierBadge(series));
+      const card = title.closest('.wnote');
+      card.hidden = !!val('tier') && series?.tag.tier !== val('tier');
+      if (!card.hidden) visible++;
+    }
+    label.textContent = visible ? '日期待公布、待核验或采用其他评审方式的会议' : '该等级暂无观望会议';
+  }
   const invalidDates = () => val('start') && val('end') && val('start') > val('end');
+  const tierRank = tier => ({ 'CCF-A': 0, 'CCF-B': 1, 'CCF-C': 2, '未入 CCF 目录': 3 }[tier] ?? 4);
   let layout = 'timeline', initialized = false;
   confVisible = function () {
     const events = originalVisible().filter(event => {
@@ -315,11 +345,20 @@
     frontier.hidden = !conference;
     shortlist.hidden = !conference;
     if (!conference || !C?.events) return;
-    const watchLabel = document.querySelector('#watchwrap .watch-t span');
-    if (watchLabel) watchLabel.textContent = '日期待公布、待核验或采用其他评审方式的会议';
+    updateWatch();
     updateFrontier();
     if (!initialized) {
-      for (const tier of [...new Set(Object.values(C.series).map(s => s.tag?.tier).filter(Boolean))].sort()) {
+      const directory = C.meta.classification;
+      if (directory) {
+        const source = document.createElement('a');
+        source.href = directory.url;
+        source.target = '_blank';
+        source.rel = 'noopener noreferrer';
+        source.textContent = directory.edition + ' ↗';
+        priorities.append(source, ' 仅适用于主会 Full / Regular Paper。');
+      }
+      const tiers = new Set(Object.values(C.series).map(s => s.tag?.tier).filter(Boolean));
+      for (const tier of [...tiers].sort((a, b) => tierRank(a) - tierRank(b))) {
         controls.querySelector('#conference-tier').add(new Option(tier, tier));
       }
       for (const [key, [name]] of Object.entries(TYPES)) controls.querySelector('#conference-type').add(new Option(name, key));
@@ -336,13 +375,13 @@
       }
       if (sort === 'date-desc') return b.d.localeCompare(a.d);
       if (sort === 'name') return C.series[a.s].name.localeCompare(C.series[b.s].name, 'en') || a.d.localeCompare(b.d);
-      if (sort === 'tier') return (C.series[a.s].tag?.tier || '未核定').localeCompare(C.series[b.s].tag?.tier || '未核定') || a.d.localeCompare(b.d);
+      if (sort === 'tier') return tierRank(C.series[a.s].tag?.tier) - tierRank(C.series[b.s].tag?.tier) || a.d.localeCompare(b.d);
       return a.d.localeCompare(b.d);
     });
     body.replaceChildren(...events.map(event => {
       const series = C.series[event.s], row = document.createElement('tr');
       cell(row, series.name);
-      cell(row, (series.tag?.focus || fieldNames[series.field] || series.field) + ' / ' + (series.tag?.tier || '未核定'));
+      cell(row, [series.tag.focus || fieldNames[series.field] || series.field, series.tag.tier, series.tag.position].filter(Boolean).join(' / '));
       cell(row, series.submissionFit);
       cell(row, event.label || TYPES[event.t]?.[0]);
       cell(row, event.d + (event.e ? ' 至 ' + event.e : ''));
@@ -404,7 +443,7 @@
           ? `本轮已截稿 · ${last.d}`
           : `摘要已截止 · 已登记的作者仍可在 ${last.d} 前提交全文。`;
       } else {
-        const watch = C.watch?.find(item => item.s === key);
+        const watch = C.watch?.find(item => watchKey(item) === key);
         state.textContent = watch?.item || '本轮截止日待核验';
       }
     }

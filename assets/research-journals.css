@@ -48,6 +48,9 @@
 #submission-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none}
 #submission-items li{position:relative;padding:13px 15px;background:#fbf8ef;border:1px solid #d8d2c0;border-top:3px solid #2e5e8a;border-radius:7px;line-height:1.6}
 #submission-items a{color:#2e5e8a;font-size:.88rem;font-weight:700;text-decoration:none}
+#watchwrap .wnote[hidden]{display:none}
+.conference-grade{display:inline-block;margin-left:6px;padding:1px 5px;background:#e7edf1;color:#305877;border-radius:4px;font:600 .68rem/1.5 system-ui;white-space:nowrap}
+#conference-priorities a,#conference-journals .journal-intro a{color:inherit;text-underline-offset:3px}
 #submission-items a::after{content:"";position:absolute;inset:0}
 #submission-items a:hover,.submission-heading button:hover{text-decoration:underline}
 #submission-items strong,#submission-items span,#submission-items small{display:block}

@@ -17,9 +17,12 @@ def build():
     encoded = bytes(v ^ KEY[i % len(KEY)] for i, v in enumerate(raw.encode()))
     (ROOT / 'conferences.json').write_text(base64.b64encode(encoded).decode())
     esc = html.escape
+    policy = data['meta']['classification']
+    directory = (f'<a href="{esc(policy["url"])}" target="_blank" rel="noopener noreferrer">'
+                 f'{esc(policy["edition"])} ↗</a> · 分级核对 {esc(policy["checkedAt"])}')
     cards = []
     for journal in data['journals']:
-        grade = 'CCF-' + journal['ccf'] if journal['ccf'] else '领域期刊 · CCF 未核定'
+        grade = 'CCF-' + journal['ccf'] if journal['ccf'] else '未入 CCF 目录'
         mode = '每月 1 日 23:59 Honolulu（UTC-10）截止' if journal['mode'] == 'monthly' else '普通稿件滚动投稿，特刊另看 CFP'
         checked = '投稿细则核验 ' + journal['checkedAt'] if journal['checkedAt'] else '官方入口已收录，投稿细则待复核'
         source = f'<a href="{esc(journal["classificationSource"])}" target="_blank" rel="noopener noreferrer">CCF 分级来源 ↗</a>' if journal['classificationSource'] else ''
@@ -32,7 +35,7 @@ def build():
 <p>{esc(journal['note'])}</p><p class="journal-fit">匹配建议：{esc(journal.get('submissionFit', ''))}</p><p class="journal-mode">{esc(mode)}</p>
 <p><a href="{esc(journal['guide'])}" target="_blank" rel="noopener noreferrer">官方投稿指南 / 官网 ↗</a> {source}</p>
 <small>{esc(checked)}</small></article>''')
-    section = '<!-- JOURNALS_START -->\n<section id="conference-journals" hidden><h2>期刊投稿 · CCF-A 与领域期刊</h2><p class="journal-intro">更新 ' + esc(data['meta'].get('journalsUpdated', data['meta']['updated'])) + ' · ' + str(len(cards)) + ' 本期刊。CCF 分级与领域定位分别展示；高水平期刊参考不表示与 CCF-A 等价。普通稿件滚动投稿，特刊按官方 CFP；逐条保留核验口径。</p><div class="journal-grid">' + '\n'.join(cards) + '</div></section>\n<!-- JOURNALS_END -->'
+    section = '<!-- JOURNALS_START -->\n<section id="conference-journals" hidden><h2>期刊投稿 · CCF 分级与领域期刊</h2><p class="journal-intro">投稿信息更新 ' + esc(data['meta'].get('journalsUpdated', data['meta']['updated'])) + ' · ' + str(len(cards)) + ' 本期刊。' + directory + '。普通稿件按各刊规则投稿，特刊截止日期见官方征稿通知。</p><div class="journal-grid">' + '\n'.join(cards) + '</div></section>\n<!-- JOURNALS_END -->'
     page = ROOT / 'research/index.html'
     content = page.read_text()
     if '<!-- JOURNALS_START -->' in content:
@@ -45,7 +48,16 @@ def build():
         venues = []
         for key in domain['series']:
             series = data['series'][key]
-            venues.append(f'''<article class="frontier-venue" data-series="{esc(key)}" data-domain="{esc(domain['key'])}"><h4>{esc(series['name'])}</h4><p class="frontier-tier">{esc(series.get('tag', {}).get('tier', 'CCF 未核定'))}</p><p>{esc(series.get('submissionFit', ''))}</p><p class="frontier-state">日期状态待核验</p><a href="{esc(series.get('fitSource') or series['about']['url'])}" target="_blank" rel="noopener noreferrer">官方范围 / 入口 ↗</a></article>''')
+            tag = series['tag']
+            grade = esc(tag['tier'])
+            if series.get('classificationSource'):
+                grade = (f'<a href="{esc(series["classificationSource"])}" target="_blank" '
+                         f'rel="noopener noreferrer">{grade} ↗</a>')
+            if tag.get('position'):
+                grade += ' · ' + esc(tag['position'])
+            if series.get('classificationNote'):
+                grade += ' · ' + esc(series['classificationNote'])
+            venues.append(f'''<article class="frontier-venue" data-series="{esc(key)}" data-domain="{esc(domain['key'])}"><h4>{esc(series['name'])}</h4><p class="frontier-tier">{grade}</p><p>{esc(series.get('submissionFit', ''))}</p><p class="frontier-state">日期状态待核验</p><a href="{esc(series.get('fitSource') or series['about']['url'])}" target="_blank" rel="noopener noreferrer">官方范围 / 入口 ↗</a></article>''')
         journals = [journal for journal in data['journals'] if journal['key'] in domain['journals']]
         links = ' · '.join(f'<a href="{esc(journal["guide"])}" target="_blank" rel="noopener noreferrer">{esc(journal["name"])}</a>' for journal in journals)
         domains.append(f'''<details class="frontier-domain" data-domain="{esc(domain['key'])}"><summary>{esc(domain['name'])} · {len(venues)} 个社区</summary><p class="frontier-questions">关注问题：{esc(domain['questions'])}</p><div class="frontier-grid">{''.join(venues)}</div><p class="frontier-journals">相关期刊：{links}</p></details>''')
