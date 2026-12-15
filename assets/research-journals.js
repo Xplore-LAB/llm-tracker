@@ -227,8 +227,12 @@
   const submissions = new Map();
   const rounds = [];
   const deadlines = new Set();
+  const dayMs = 86400000;
+  const beijingOffset = 8 * 3600000;
+  const beijingDay = timestamp => Math.floor((timestamp + beijingOffset) / dayMs);
+  let deadlineTimer;
   const expired = event => event.deadlineAt
-    ? Date.parse(event.deadlineAt) < Date.now()
+    ? Date.parse(event.deadlineAt) <= Date.now()
     : dleft(event.d) < 0;
   const originalCompute = computeStages;
   computeStages = function () {
@@ -308,6 +312,38 @@
     const paperDate = first.d.slice(0, 4) === paper.d.slice(0, 4) ? paper.d.slice(5) : paper.d;
     return first.d + ' 摘要 · ' + paperDate + ' 全文';
   }
+  function daysUntilDeadline(event) {
+    return event.deadlineAt
+      ? beijingDay(Date.parse(event.deadlineAt)) - beijingDay(Date.now())
+      : dleft(event.d);
+  }
+  function submissionCountdown(event) {
+    const days = Math.max(0, daysUntilDeadline(event));
+    const badge = document.createElement('span');
+    badge.className = 'submission-countdown';
+    badge.classList.toggle('soon', days <= 7);
+    badge.textContent = days === 0 ? '今天截止' : '剩 ' + days + ' 天';
+    const label = event.t === 'abs' ? '必交摘要截止' : '全文截止';
+    const deadline = event.deadlineAt
+      ? '北京时间 ' + localTime.format(new Date(event.deadlineAt))
+      : event.d + '（时刻见官网）';
+    badge.title = label + ' · ' + deadline;
+    return badge;
+  }
+  function scheduleCountdownRefresh() {
+    clearTimeout(deadlineTimer);
+    if (VIEW !== 'conf' || !C?.events) return;
+
+    const now = Date.now();
+    const nextLocalDay = new Date(now);
+    nextLocalDay.setHours(24, 0, 0, 0);
+    let nextRefresh = Math.min(nextLocalDay.getTime(), (beijingDay(now) + 1) * dayMs - beijingOffset);
+    for (const event of deadlines) {
+      const time = Date.parse(event.deadlineAt);
+      if (Number.isFinite(time)) nextRefresh = Math.min(nextRefresh, Math.max(time, now));
+    }
+    deadlineTimer = setTimeout(render, nextRefresh - now + 25);
+  }
   function renderSubmissions(entries, grouped) {
     if (grouped && !foldedShortlist.contains(shortlist)) foldedShortlist.append(shortlist);
     if (!grouped && foldedShortlist.contains(shortlist)) foldedShortlist.after(shortlist);
@@ -332,7 +368,8 @@
       time.textContent = first.deadlineAt
         ? (first === paper ? '截止' : '摘要') + ' · 北京时间 ' + localTime.format(new Date(first.deadlineAt))
         : '具体时刻以投稿系统为准';
-      if (dleft(first.d) <= 3) item.classList.add('urgent');
+      time.append(' ', submissionCountdown(first));
+      if (daysUntilDeadline(first) <= 3) item.classList.add('urgent');
       item.append(link, dates, detail, time);
       return item;
     }));
@@ -373,6 +410,11 @@
       const entry = upcoming.get(group.id);
       const last = lastByGroup.get(group.id);
       if (entry) {
+        disclosure.classList.add('conference-actionable');
+        const flag = document.createElement('span');
+        flag.className = 'conference-ready-flag';
+        flag.textContent = '可准备投稿';
+        identity.append(flag);
         keyDate.textContent = submissionDates(entry.round);
       } else if (last && next?.classList.contains('done')) {
         keyDate.textContent = (last.e || last.d) + ' · ' + (last.label || TYPES[last.t]?.[0] || '已结束');
@@ -384,7 +426,7 @@
       meta.className = 'conference-node-count';
       meta.textContent = count + ' 个节点';
 
-      summary.append(identity, keyDate, meta);
+      summary.append(identity, keyDate, entry ? submissionCountdown(entry.round.first) : meta);
       const panel = document.createElement('div');
       panel.className = 'conference-disclosure-body';
       panel.append(...group.children);
@@ -468,6 +510,7 @@
     try { originalRender(); } finally { renderingTimeline = false; }
     controls.hidden = !conference; status.hidden = !conference;
     wrapper.hidden = !conference || layout !== 'list';
+    scheduleCountdownRefresh();
     shortlist.hidden = !conference;
     foldedShortlist.hidden = true;
     if (!C?.events) return;
@@ -501,6 +544,10 @@
         source.rel = 'noopener noreferrer';
         source.textContent = directory.edition + ' ↗';
         priorities.append(source, ' 本页的会议 Top 指 CCF-A，适用于目录所列会议的主会 Full / Regular Paper。');
+        const countdownNote = document.createElement('p');
+        countdownNote.className = 'journal-intro';
+        countdownNote.textContent = '可准备投稿的倒计时以该轮首次必交日期为准。有截止时刻的按北京时间计算日历天，其余沿用官网日期。';
+        priorities.before(countdownNote);
       }
       const tiers = new Set(Object.values(C.series).map(s => s.tag?.tier).filter(Boolean));
       for (const tier of [...tiers].sort((a, b) => tierRank(a) - tierRank(b))) {
